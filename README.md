@@ -50,3 +50,21 @@ config = load_model("vlm_model", "gpt-6.2-sol-openai")
 ## 评测时的标注隔离
 
 仓库中的 ground truth CSV 均为 0 字节占位文件。建议将真实标注单独保存在私有位置，在模型提交结果后仅向独立的评分进程提供只读访问。模型容器、任务输入、可访问的链接和运行日志中均不应包含标注或其访问凭据。评分器找不到真实标注时，应报告缺少标注并停止评分。
+
+## Harbor 单视频任务
+
+`tasks/phy_01_001/` 对应测电阻素材中录制时间为 `20260421123527` 的视频（335.104 秒）。各方法共用此 task。Docker Compose 中的回放服务以 2 fps 送 JPEG，按同一时间轴每 100 ms 送一包 16 kHz 单声道 PCM16。方法适配器连接环境内的 `ws://replay:8765`，写出与飞书字段一致的 `/app/output/result.jsonl` 和 `log.jsonl`。输入协议见 [任务指令](tasks/phy_01_001/instruction.md)。
+
+新检出仓库后，先将有权使用的测电阻量规放到本地 `input/rubrics/physics/phy_01_rubric.csv`。仓库中该文件是空占位，运行时会以只读方式挂载到方法容器。
+
+使用 Harbor 0.28、Docker Compose 以及已接入 Harbor 的方法适配器。在项目根目录设置视频与教师标注文件的绝对路径：
+
+```bash
+export EBENCH_PHY01_VIDEO="$(realpath input/raw_videos/physics/phy_01_raw_videolist/20260421123527_*.mp4)"
+export EBENCH_PHY01_REFERENCE="/path/to/private/events.csv"
+harbor run -p tasks/phy_01_001 -a '<适配器模块:类名>' -o runs/
+```
+
+私有 CSV 的字段为 `video_id,node_id,errotype_id,start_s,end_s`。每行一个教师确认的事件，时间窗以片头为零点，含两端。同一错误发生两次时分别标注。确认全片无错误时写一行 `phy_01_001,,,,`。缺少该视频标注时，评分器报告错误并停止。视频仅挂载给回放服务，标注仅以只读方式挂载给独立 verifier。
+
+Harbor reward 为事件 F1。只有节点及错误编号正确、判断依据的输入截止点与反馈开始时间都在教师窗口内的指导才可匹配，每个事件最多命中一次。额外提醒计入误报。`metrics.json` 另存事件召回率、每分钟多余提醒和首次匹配反馈的平均延迟。指导语的科学正确性与教学质量留给内容评审。[Harbor 任务格式](https://docs.harborframework.com/tasks/overview)

@@ -1,2 +1,5 @@
 .env
 .env.*
+
+/input/raw_videos/*/*_raw_videolist/*
+!/input/raw_videos/*/*_raw_videolist/.gitkeep
