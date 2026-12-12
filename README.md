@@ -55,7 +55,7 @@ config = load_model("vlm_model", "gpt-6.2-sol-openai")
 
 `tasks/phy_01_001/` 对应测电阻素材中录制时间为 `20260421123527` 的视频（335.104 秒）。各方法共用此 task。Docker Compose 中的回放服务以 2 fps 送 JPEG，按同一时间轴每 100 ms 送一包 16 kHz 单声道 PCM16。方法适配器连接环境内的 `ws://replay:8765`，写出与飞书字段一致的 `/app/output/result.jsonl` 和 `log.jsonl`。输入协议见 [任务指令](tasks/phy_01_001/instruction.md)。
 
-新检出仓库后，先将有权使用的测电阻量规放到本地 `input/rubrics/physics/phy_01_rubric.csv`。仓库中该文件是空占位，运行时会以只读方式挂载到方法容器。
+仓库已包含测电阻量规 `input/rubrics/physics/phy_01_rubric.csv`。运行时，Docker Compose 将它以只读方式挂载到方法容器的 `/app/input/rubric.csv`。
 
 使用 Harbor 0.28、Docker Compose 以及已接入 Harbor 的方法适配器。在项目根目录设置视频与教师标注文件的绝对路径：
 
