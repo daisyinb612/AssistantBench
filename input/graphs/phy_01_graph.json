@@ -1,0 +1,865 @@
+{
+  "experiment_id": "phy_01",
+  "name": "用电流表、电压表测电阻",
+  "graph_type": "directed_acyclic",
+  "dependency_rule": "all_predecessors_required",
+  "phases": [
+    {
+      "id": "P1",
+      "name": "电路连接"
+    },
+    {
+      "id": "P2",
+      "name": "实验操作"
+    },
+    {
+      "id": "P3",
+      "name": "数据记录"
+    },
+    {
+      "id": "P4",
+      "name": "实验器材整理"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S01",
+      "name": "准备器材，保持断电",
+      "description": "将器材移至操作区，整个接线期间保持开关断开。",
+      "action_ids": [
+        "A1",
+        "A3"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "连接串联主回路",
+      "description": "将电流表串入主回路，核对其正负接线柱。",
+      "action_ids": [
+        "A2.1",
+        "A4.1"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "接入电压表",
+      "description": "将电压表跨接在待测电阻两端，核对极性。",
+      "action_ids": [
+        "A2.2",
+        "A4.2"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "闭合开关",
+      "description": "完成两条接线分支后给电路通电。",
+      "action_ids": [
+        "A5"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "检查电流表",
+      "description": "观察偏转方向，确认量程适合当前示数。",
+      "action_ids": [
+        "A6.1",
+        "A6.3"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "检查电压表",
+      "description": "观察偏转方向，确认量程适合当前示数。",
+      "action_ids": [
+        "A6.2",
+        "A6.4"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "读取并记录第一组数据",
+      "description": "读取此时的电压、电流，在记录纸上填写两项数值和单位。",
+      "action_ids": [
+        "A7.1",
+        "A7.2",
+        "A7.3",
+        "A7.4",
+        "A7.5"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "改变测量条件",
+      "description": "断开开关 → 改变串联电池节数 → 重新闭合开关。",
+      "action_ids": [
+        "A8.1",
+        "A8.2",
+        "A8.3"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "读取并记录第二组数据",
+      "description": "在新的电池节数下重新测量，与第一组分开记录。",
+      "action_ids": [
+        "A9.1",
+        "A9.2",
+        "A9.3",
+        "A9.4",
+        "A9.5"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "断电拆线、归位",
+      "description": "先断开开关，再拆除导线、收拢器材并清出操作区。",
+      "action_ids": [
+        "A10",
+        "A11",
+        "A12.1",
+        "A12.2",
+        "A13"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "S01",
+      "target": "S02"
+    },
+    {
+      "source": "S01",
+      "target": "S03"
+    },
+    {
+      "source": "S02",
+      "target": "S04"
+    },
+    {
+      "source": "S03",
+      "target": "S04"
+    },
+    {
+      "source": "S04",
+      "target": "S05"
+    },
+    {
+      "source": "S04",
+      "target": "S06"
+    },
+    {
+      "source": "S05",
+      "target": "S07"
+    },
+    {
+      "source": "S06",
+      "target": "S07"
+    },
+    {
+      "source": "S07",
+      "target": "S08"
+    },
+    {
+      "source": "S08",
+      "target": "S09"
+    },
+    {
+      "source": "S09",
+      "target": "S10"
+    }
+  ],
+  "global_constraints": [],
+  "actions": [
+    {
+      "id": "A1",
+      "name": "将电池组、开关、待测电阻和两只电表移至操作区",
+      "phase_id": "P1",
+      "error_type_ids": [],
+      "annotation_note": "原分段表的背景或准备动作，无独立扣分项"
+    },
+    {
+      "id": "A2.1",
+      "name": "把电源、开关、电阻、滑动变阻器和电流表接入同一串联主回路",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_1",
+        "errotype_2",
+        "errotype_3",
+        "errotype_4",
+        "errotype_5"
+      ]
+    },
+    {
+      "id": "A2.2",
+      "name": "将电压表两端跨接在待测电阻两端",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_6",
+        "errotype_7",
+        "errotype_8"
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "接线期间保持开关断开",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_9"
+      ]
+    },
+    {
+      "id": "A4.1",
+      "name": "核对电流表正负接线柱",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_10"
+      ]
+    },
+    {
+      "id": "A4.2",
+      "name": "核对电压表正负接线柱",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_11"
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "接线完成后闭合开关",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_12"
+      ]
+    },
+    {
+      "id": "A6.1",
+      "name": "观察通电后电流表的指针",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_13",
+        "errotype_14",
+        "errotype_15"
+      ]
+    },
+    {
+      "id": "A6.2",
+      "name": "观察通电后电压表的指针",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_16",
+        "errotype_17",
+        "errotype_18"
+      ]
+    },
+    {
+      "id": "A6.3",
+      "name": "核对电流表量程与偏转幅度",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_19",
+        "errotype_20"
+      ]
+    },
+    {
+      "id": "A6.4",
+      "name": "核对电压表量程与偏转幅度",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_21",
+        "errotype_22"
+      ]
+    },
+    {
+      "id": "A7.1",
+      "name": "读取第一组电压示数",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_23",
+        "errotype_24",
+        "errotype_25"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A7.2",
+      "name": "读取第一组电流示数",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_26",
+        "errotype_27",
+        "errotype_28"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A7.3",
+      "name": "在记录纸填写第一组电压值与单位",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_29",
+        "errotype_30",
+        "errotype_31"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A7.4",
+      "name": "在记录纸填写第一组电流值与单位",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_32",
+        "errotype_33",
+        "errotype_34"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A7.5",
+      "name": "完成第一组记录，保留现场记录过程",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_35",
+        "errotype_36",
+        "errotype_37"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A8.1",
+      "name": "更换电池前断开开关",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_38"
+      ],
+      "annotation_note": "更换电池前检查开关已断开。"
+    },
+    {
+      "id": "A8.2",
+      "name": "改变串联电池节数",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_39",
+        "errotype_40"
+      ],
+      "annotation_note": "对照第一轮与第二轮，确认接入的串联电池节数不同。"
+    },
+    {
+      "id": "A8.3",
+      "name": "更换完成后重新闭合开关",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_41",
+        "errotype_42"
+      ]
+    },
+    {
+      "id": "A9.1",
+      "name": "读取第二组电压示数",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_23",
+        "errotype_24",
+        "errotype_25"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A9.2",
+      "name": "读取第二组电流示数",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_26",
+        "errotype_27",
+        "errotype_28"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A9.3",
+      "name": "在记录纸填写第二组电压值与单位",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_29",
+        "errotype_30",
+        "errotype_31"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A9.4",
+      "name": "在记录纸填写第二组电流值与单位",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_32",
+        "errotype_33",
+        "errotype_34"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A9.5",
+      "name": "完成第二组记录，保留现场记录过程",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_35",
+        "errotype_36",
+        "errotype_37"
+      ],
+      "annotation_note": "两轮测量共用错误编号，按实际发生的步骤（S07 或 S09）分别记录。"
+    },
+    {
+      "id": "A10",
+      "name": "测量结束后断开开关",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_43"
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "拆除导线与元件的连接",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_43",
+        "errotype_44"
+      ]
+    },
+    {
+      "id": "A12.1",
+      "name": "收拢拆下的导线",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_45"
+      ]
+    },
+    {
+      "id": "A12.2",
+      "name": "将电源、开关、电阻、滑动变阻器及两表放回原位",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_46"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "清出操作区，结束实验",
+      "phase_id": "P4",
+      "error_type_ids": [],
+      "annotation_note": "原分段表的背景或准备动作，无独立扣分项"
+    }
+  ],
+  "error_types": [
+    {
+      "id": "errotype_1",
+      "display_code": "E01",
+      "label": "主回路存在断点",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_2",
+      "display_code": "E02",
+      "label": "导线接头松脱",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_3",
+      "display_code": "E03",
+      "label": "导线跨接元件两端造成短接",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_4",
+      "display_code": "E04",
+      "label": "电流表误与待测电阻并联",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_5",
+      "display_code": "E05",
+      "label": "应串联的元件未接入主回路",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_6",
+      "display_code": "E06",
+      "label": "电压表串入主回路",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_7",
+      "display_code": "E07",
+      "label": "电压表跨接其他元件",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_8",
+      "display_code": "E08",
+      "label": "电压表只接了一端",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_9",
+      "display_code": "E09",
+      "label": "开关闭合时接线",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_10",
+      "display_code": "E10",
+      "label": "电流表正负接线柱接反",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_11",
+      "display_code": "E11",
+      "label": "电压表正负接线柱接反",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_12",
+      "display_code": "E12",
+      "label": "接线完成后漏闭开关",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_13",
+      "display_code": "E13",
+      "label": "电流表指针未偏转",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_14",
+      "display_code": "E14",
+      "label": "电流表指针反向偏转",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_15",
+      "display_code": "E15",
+      "label": "录像：电流表指针偏转方向不可见"
+    },
+    {
+      "id": "errotype_16",
+      "display_code": "E16",
+      "label": "电压表指针未偏转",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_17",
+      "display_code": "E17",
+      "label": "电压表指针反向偏转",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_18",
+      "display_code": "E18",
+      "label": "录像：电压表指针偏转方向不可见"
+    },
+    {
+      "id": "errotype_19",
+      "display_code": "E19",
+      "label": "电流表超量程",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_20",
+      "display_code": "E20",
+      "label": "电流表偏转过小，无法按分度读数",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_21",
+      "display_code": "E21",
+      "label": "电压表超量程",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_22",
+      "display_code": "E22",
+      "label": "电压表偏转过小，无法按分度读数",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_23",
+      "display_code": "E23",
+      "label": "电压读数与所接量程的表盘示数不符",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_24",
+      "display_code": "E24",
+      "label": "录像：电压表表盘未入镜"
+    },
+    {
+      "id": "errotype_25",
+      "display_code": "E25",
+      "label": "录像：电压表刻度模糊，无法复核读数"
+    },
+    {
+      "id": "errotype_26",
+      "display_code": "E26",
+      "label": "电流读数与所接量程的表盘示数不符",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_27",
+      "display_code": "E27",
+      "label": "录像：电流表表盘未入镜"
+    },
+    {
+      "id": "errotype_28",
+      "display_code": "E28",
+      "label": "录像：电流表刻度模糊，无法复核读数"
+    },
+    {
+      "id": "errotype_29",
+      "display_code": "E29",
+      "label": "仅漏记电压值（已有电流记录）",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_30",
+      "display_code": "E30",
+      "label": "记录的电压值与已读示数不一致",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_31",
+      "display_code": "E31",
+      "label": "电压值缺少单位 V",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_32",
+      "display_code": "E32",
+      "label": "仅漏记电流值（已有电压记录）",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_33",
+      "display_code": "E33",
+      "label": "记录的电流值与已读示数不一致",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_34",
+      "display_code": "E34",
+      "label": "电流值缺少单位 A",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_35",
+      "display_code": "E35",
+      "label": "整组电压和电流均未记录",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_36",
+      "display_code": "E36",
+      "label": "记录纸预先填有该组数据，无法验证现场记录",
+      "source_label": "记录条件"
+    },
+    {
+      "id": "errotype_37",
+      "display_code": "E37",
+      "label": "录像：记录过程未拍到"
+    },
+    {
+      "id": "errotype_38",
+      "display_code": "E38",
+      "label": "开关仍闭合就改变串联电池节数",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_39",
+      "display_code": "E39",
+      "label": "未改变串联电池节数",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_40",
+      "display_code": "E40",
+      "label": "更换电池后主回路断路",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_41",
+      "display_code": "E41",
+      "label": "更换电池后漏闭开关",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_42",
+      "display_code": "E42",
+      "label": "电池尚未更换完毕就重新通电",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_43",
+      "display_code": "E43",
+      "label": "拆线前未断开开关",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_44",
+      "display_code": "E44",
+      "label": "仍有导线连在元件上",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_45",
+      "display_code": "E45",
+      "label": "拆下的导线未收拢",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_46",
+      "display_code": "E46",
+      "label": "实验器材未放回指定位置",
+      "source_label": "量规细化"
+    }
+  ],
+  "notes": [],
+  "glossary": [
+    {
+      "category": "器材",
+      "term": "电流表",
+      "definition": "测通过待测电阻的电流，单位为安培（A）。",
+      "observation": "找表盘上的 A，再沿导线确认它串在主回路中。",
+      "step_ids": [
+        "S02",
+        "S05",
+        "S07",
+        "S09"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "电压表",
+      "definition": "测待测电阻两端的电压，单位为伏特（V）。",
+      "observation": "找表盘上的 V，沿两条表线分别追到电阻的两端。",
+      "step_ids": [
+        "S03",
+        "S06",
+        "S07",
+        "S09"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "待测电阻",
+      "definition": "本实验要测量阻值的元件。",
+      "observation": "两轮读数都对应这只电阻；核对电压表跨接的位置。",
+      "step_ids": [
+        "S02",
+        "S03",
+        "S07",
+        "S09"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "电池组",
+      "definition": "给电路供电，串联电池的节数是本实验改变的条件。",
+      "observation": "比较两轮接入回路的电池节数。",
+      "step_ids": [
+        "S01",
+        "S02",
+        "S08"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "滑动变阻器",
+      "definition": "通过滑片位置改变接入电路的电阻，本实验中串在主回路。",
+      "observation": "沿导线确认接入主回路；第二轮的规定动作是改变电池节数。",
+      "step_ids": [
+        "S02",
+        "S08",
+        "S10"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "开关",
+      "definition": "控制主回路的通断。",
+      "observation": "从开关触点判断断开或闭合，关注接线、更换电池和拆线时的状态。",
+      "step_ids": [
+        "S01",
+        "S04",
+        "S08",
+        "S10"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "串联",
+      "definition": "把元件首尾连接，使同一支路的电流依次流经各元件。",
+      "observation": "从电源一端沿主回路追线，确认电流表在这条通路上。",
+      "step_ids": [
+        "S02"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "并联（跨接）",
+      "definition": "将电压表的两端分别接到待测电阻的两个端点。",
+      "observation": "逐根追线，确认两条表线最终接到哪两个端点。",
+      "step_ids": [
+        "S03"
+      ]
+    },
+    {
+      "category": "部件",
+      "term": "正、负接线柱",
+      "definition": "指针电表上标有极性的接线端子。",
+      "observation": "结合电源极性追线，核对电流从电表正端流入、负端流出。",
+      "step_ids": [
+        "S02",
+        "S03"
+      ]
+    },
+    {
+      "category": "量与状态",
+      "term": "量程与分度值",
+      "definition": "量程表示可测范围，分度值是所用刻度每一小格代表的量。",
+      "observation": "先看接入的端子，再找到相应刻度，按指针位置读数。",
+      "step_ids": [
+        "S05",
+        "S06",
+        "S07",
+        "S09"
+      ]
+    },
+    {
+      "category": "量与状态",
+      "term": "指针偏转",
+      "definition": "通电后指针相对于零刻度的位置变化。",
+      "observation": "分别观察两只表，区分正向、反向和未偏转；表盘被挡时无法判断方向。",
+      "step_ids": [
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "改变测量条件",
+      "definition": "在同一待测电阻上改变供电条件，取得另一组电压与电流。本实验通过增减串联电池节数实现。",
+      "observation": "依次看开关断开、电池节数改变、开关重新闭合。",
+      "step_ids": [
+        "S08"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "成组读数与记录",
+      "definition": "同一供电条件下的一对电压、电流构成一组。",
+      "observation": "同一轮核对两只表和记录纸上的数值与单位，再按步骤区分两轮。",
+      "step_ids": [
+        "S07",
+        "S09"
+      ]
+    }
+  ],
+  "prerequisite_view": "steps_only"
+}

@@ -17,6 +17,32 @@
 
 表中保留截图里的实验名称。若最终按每科 6 项建设，后续接着使用 `phy_04` 至 `phy_06` 和 `chem_04` 至 `chem_06`，名称和数据到位后再登记。
 
+## 实验表格与本地 CSV
+
+点击表名可查看飞书当前版本。四个实验按标签页分开存放。[02 拓扑前置表](https://my.feishu.cn/wiki/WXgjwknrliaFuEkPV5hc46Kzn8g) · [03 分步评分细则](https://my.feishu.cn/wiki/LhKQwgA98iXJxtkhjIFcFLisnne) · [04 专有名词表](https://my.feishu.cn/wiki/MqgAwmNhIi3N3oktqYvc5fVVnKd)
+
+同一实验内，03 的 `step_id` 对应 02 的步骤。全程要求用 `record_type` 标识，`step_id` 留空。
+
+### 运行模型评测
+
+在评测机上登录有读表权限的 `lark-cli` 账号，并按下文配置所选模型。在项目根目录启动评测，将示例路径换成本次素材路径。
+
+```sh
+python3 -m runbench.evaluate --experiment phy_01 --model gpt-6.2-sol-openai --evidence /path/to/observations.txt
+```
+
+每次调用都会读取该实验在 02、03、04 中的当前标签页，并将表格内容和素材一起交给模型。任一张表读取失败会在调用模型前报错。素材可以是 UTF-8 观察文本，也可以是保存为 `.json` 的 Chat Completions 多模态内容数组，例如按时间排列的文字和 `image_url` 帧。评测结果输出到标准输出。
+
+### 单独导出 CSV
+
+需要本地副本时，以下命令将四个实验的评分 CSV 刷新到 `input/graphs/`。
+
+```sh
+python3 runbench/export_graph_views.py --view step_rubric
+```
+
+省略 `--view` 会刷新 02、03、04。离线复现 JSON 存档时，`--from-json` 会用本地存档重新生成 CSV。
+
 ## 目录结构
 
 ```text

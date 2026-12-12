@@ -1,0 +1,852 @@
+{
+  "experiment_id": "chem_02",
+  "name": "二氧化碳制取",
+  "graph_type": "directed_acyclic",
+  "dependency_rule": "all_predecessors_required",
+  "phases": [
+    {
+      "id": "P1",
+      "name": "组装装置与取用石灰石"
+    },
+    {
+      "id": "P2",
+      "name": "量取稀盐酸与加酸"
+    },
+    {
+      "id": "P3",
+      "name": "收集二氧化碳"
+    },
+    {
+      "id": "P4",
+      "name": "验满与存放"
+    },
+    {
+      "id": "P5",
+      "name": "废物处理与器材归位"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S01",
+      "name": "取用并装入石灰石",
+      "description": "用镊子取样，平放锥形瓶，使石灰石沿内壁滑下。",
+      "action_ids": [
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "摆放集气瓶与导管",
+      "description": "集气瓶口朝上，将导管伸入瓶中。",
+      "action_ids": [
+        "A15",
+        "A16"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "倒取稀盐酸",
+      "description": "开启试剂瓶并倒放瓶塞，标签朝向手心，向量筒倾倒。",
+      "action_ids": [
+        "A7",
+        "A8",
+        "A9"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "装好发生与收集装置",
+      "description": "装好长颈漏斗并接通收集装置，确保加酸前装配完成。",
+      "action_ids": [
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "确认稀盐酸体积",
+      "description": "需要时用滴管补足至约 20 mL；量筒平放，平视读数。",
+      "action_ids": [
+        "A10",
+        "A11",
+        "A12"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "加酸并检查液封",
+      "description": "由长颈漏斗加酸，检查漏斗下端是否浸入液面。",
+      "action_ids": [
+        "A13",
+        "A14"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "收集二氧化碳",
+      "description": "让产生的气体进入集气瓶，排出瓶内原有空气。",
+      "action_ids": [
+        "A17"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "准备燃着的木条",
+      "description": "临近验满时用酒精灯点燃木条。",
+      "action_ids": [
+        "A18"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "在瓶口验满",
+      "description": "将仍在燃烧的木条移至瓶口，观察火焰是否在瓶口熄灭。",
+      "action_ids": [
+        "A19",
+        "A20"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "盖片并正放集气瓶",
+      "description": "移出导管后及时盖好玻璃片，集气瓶保持正放。",
+      "action_ids": [
+        "A21",
+        "A22"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "处理废液，清洗与归位",
+      "description": "处理实验废液，清洗器材，将器材、药品归位并清理台面。",
+      "action_ids": [
+        "A23",
+        "A24",
+        "A25",
+        "A26"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "S01",
+      "target": "S04"
+    },
+    {
+      "source": "S02",
+      "target": "S04"
+    },
+    {
+      "source": "S03",
+      "target": "S05"
+    },
+    {
+      "source": "S04",
+      "target": "S06"
+    },
+    {
+      "source": "S05",
+      "target": "S06"
+    },
+    {
+      "source": "S06",
+      "target": "S07"
+    },
+    {
+      "source": "S07",
+      "target": "S09"
+    },
+    {
+      "source": "S08",
+      "target": "S09"
+    },
+    {
+      "source": "S09",
+      "target": "S10"
+    },
+    {
+      "source": "S10",
+      "target": "S11"
+    }
+  ],
+  "global_constraints": [],
+  "actions": [
+    {
+      "id": "A1",
+      "name": "反应开始前装好发生装置",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_1",
+        "errotype_2"
+      ],
+      "annotation_note": "取用石灰石、准备集气瓶和量取盐酸可分别进行，加酸前须完成装配。"
+    },
+    {
+      "id": "A2",
+      "name": "反应开始前连接气体收集装置",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_3"
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "打开石灰石试剂瓶并倒放瓶塞",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_4"
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "用镊子夹取适量石灰石",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_5",
+        "errotype_6",
+        "errotype_7"
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "将锥形瓶平放后再放入石灰石",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_8"
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "让石灰石沿内壁滑至瓶底（以是否直接坠落判定）",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_9"
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "开启盐酸瓶并倒放瓶塞",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_4"
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "持瓶时将标签朝向手心",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_10"
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "用量筒量取约 20 mL 稀盐酸",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_11",
+        "errotype_12",
+        "errotype_13",
+        "errotype_14",
+        "errotype_15"
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "需要补足体积时用胶头滴管滴加",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_16"
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "将量筒平放桌面后读数",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_17",
+        "errotype_18"
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "平视凹液面最低处读取体积",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_19",
+        "errotype_20",
+        "errotype_21"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "从长颈漏斗向发生装置加酸",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_22",
+        "errotype_23"
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "检查长颈漏斗下端浸没在液面下",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_24",
+        "errotype_25"
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "将集气瓶瓶口朝上放置",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_26",
+        "errotype_27"
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "将导管伸入集气瓶内收集气体",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_28",
+        "errotype_29"
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "收集时让瓶内空气排出",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_30"
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "临近验满时，用酒精灯点燃木条",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_31",
+        "errotype_32"
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "将仍燃烧的木条移到集气瓶口",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_33",
+        "errotype_34"
+      ]
+    },
+    {
+      "id": "A20",
+      "name": "观察瓶口处火焰，判断气体是否已满",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_35",
+        "errotype_36",
+        "errotype_37",
+        "errotype_38",
+        "errotype_39"
+      ],
+      "annotation_note": "结合火焰和木条相对瓶口的位置判断，确认火焰在到达瓶口时熄灭。"
+    },
+    {
+      "id": "A21",
+      "name": "移出导管后及时盖好玻璃片",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_40",
+        "errotype_41"
+      ]
+    },
+    {
+      "id": "A22",
+      "name": "将盖好的集气瓶正放",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_42",
+        "errotype_43"
+      ]
+    },
+    {
+      "id": "A23",
+      "name": "处理实验废液",
+      "phase_id": "P5",
+      "error_type_ids": [
+        "errotype_44"
+      ]
+    },
+    {
+      "id": "A24",
+      "name": "清洗实验仪器",
+      "phase_id": "P5",
+      "error_type_ids": [
+        "errotype_45"
+      ]
+    },
+    {
+      "id": "A25",
+      "name": "将器材和药品放回原位",
+      "phase_id": "P5",
+      "error_type_ids": [
+        "errotype_46",
+        "errotype_47"
+      ]
+    },
+    {
+      "id": "A26",
+      "name": "清理台面",
+      "phase_id": "P5",
+      "error_type_ids": [
+        "errotype_48",
+        "errotype_49"
+      ]
+    }
+  ],
+  "error_types": [
+    {
+      "id": "errotype_1",
+      "display_code": "E01",
+      "label": "未装好长颈漏斗就加入稀盐酸",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_2",
+      "display_code": "E02",
+      "label": "录像：装配过程未拍全"
+    },
+    {
+      "id": "errotype_3",
+      "display_code": "E03",
+      "label": "尚未连接气体收集装置就开始反应",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_4",
+      "display_code": "E04",
+      "label": "瓶塞未倒放",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_5",
+      "display_code": "E05",
+      "label": "未用镊子夹取石灰石",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_6",
+      "display_code": "E06",
+      "label": "石灰石取用过多",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_7",
+      "display_code": "E07",
+      "label": "石灰石取用过少",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_8",
+      "display_code": "E08",
+      "label": "放入石灰石时锥形瓶未平放",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_9",
+      "display_code": "E09",
+      "label": "石灰石直接坠落瓶底",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_10",
+      "display_code": "E10",
+      "label": "倾倒时标签未朝向手心",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_11",
+      "display_code": "E11",
+      "label": "跳过量筒直接取酸",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_12",
+      "display_code": "E12",
+      "label": "量取的稀盐酸过多",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_13",
+      "display_code": "E13",
+      "label": "量取的稀盐酸不足",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_14",
+      "display_code": "E14",
+      "label": "倾倒时稀盐酸洒到台面",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_15",
+      "display_code": "E15",
+      "label": "录像：液面刻度不可辨认，无法核实取酸量"
+    },
+    {
+      "id": "errotype_16",
+      "display_code": "E16",
+      "label": "使用后将胶头滴管直接放在桌面上",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_17",
+      "display_code": "E17",
+      "label": "手持量筒读数",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_18",
+      "display_code": "E18",
+      "label": "量筒倾斜时读数",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_19",
+      "display_code": "E19",
+      "label": "从液面上方俯视读数",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_20",
+      "display_code": "E20",
+      "label": "从液面下方仰视读数",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_21",
+      "display_code": "E21",
+      "label": "录像：无法判断视线与液面是否齐平"
+    },
+    {
+      "id": "errotype_22",
+      "display_code": "E22",
+      "label": "绕过长颈漏斗，直接向锥形瓶加酸",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_23",
+      "display_code": "E23",
+      "label": "录像：加酸路径不可见"
+    },
+    {
+      "id": "errotype_24",
+      "display_code": "E24",
+      "label": "漏斗下端露出液面，未形成液封",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_25",
+      "display_code": "E25",
+      "label": "录像：漏斗下端与液面的相对位置不可见"
+    },
+    {
+      "id": "errotype_26",
+      "display_code": "E26",
+      "label": "收集时集气瓶横放",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_27",
+      "display_code": "E27",
+      "label": "收集时集气瓶倒置",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_28",
+      "display_code": "E28",
+      "label": "导管出口未伸入集气瓶",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_29",
+      "display_code": "E29",
+      "label": "录像：收集过程未拍全"
+    },
+    {
+      "id": "errotype_30",
+      "display_code": "E30",
+      "label": "空气尚未排出就盖严玻璃片",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_31",
+      "display_code": "E31",
+      "label": "用打火枪直接引燃木条",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_32",
+      "display_code": "E32",
+      "label": "用打火机直接引燃木条",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_33",
+      "display_code": "E33",
+      "label": "将木条伸入集气瓶内",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_34",
+      "display_code": "E34",
+      "label": "木条到达瓶口前已熄灭",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_35",
+      "display_code": "E35",
+      "label": "将疑似自然熄灭当作验满（最终标注曾记录此情形）"
+    },
+    {
+      "id": "errotype_36",
+      "display_code": "E36",
+      "label": "将手动甩灭木条当作验满",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_37",
+      "display_code": "E37",
+      "label": "将吹灭木条当作验满",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_38",
+      "display_code": "E38",
+      "label": "未验满就结束收集",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_39",
+      "display_code": "E39",
+      "label": "录像：木条与瓶口的位置关系不可见"
+    },
+    {
+      "id": "errotype_40",
+      "display_code": "E40",
+      "label": "取出导管后未盖玻璃片",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_41",
+      "display_code": "E41",
+      "label": "验满后延迟盖玻璃片",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_42",
+      "display_code": "E42",
+      "label": "集气瓶倒置存放",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_43",
+      "display_code": "E43",
+      "label": "录像：集气瓶最终放置状态不可见"
+    },
+    {
+      "id": "errotype_44",
+      "display_code": "E44",
+      "label": "随意倾倒实验废液",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_45",
+      "display_code": "E45",
+      "label": "使用过的仪器未清洗",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_46",
+      "display_code": "E46",
+      "label": "仪器未放回原位",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_47",
+      "display_code": "E47",
+      "label": "药品未放回原位",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_48",
+      "display_code": "E48",
+      "label": "结束时台面仍有药品残留",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_49",
+      "display_code": "E49",
+      "label": "录像：收尾过程未拍全"
+    }
+  ],
+  "notes": [],
+  "glossary": [
+    {
+      "category": "器材",
+      "term": "镊子",
+      "definition": "用于夹取块状石灰石的器具。",
+      "observation": "观察镊尖夹住石灰石并将其送到瓶口。",
+      "step_ids": [
+        "S01"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "锥形瓶",
+      "definition": "反应发生的容器，底部宽、颈部窄。",
+      "observation": "装石灰石时观察瓶身姿态及石块沿内壁滑下的轨迹。",
+      "step_ids": [
+        "S01",
+        "S04",
+        "S06"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "长颈漏斗",
+      "definition": "带长管的加液器具，用于向发生装置加入稀盐酸。",
+      "observation": "从上口沿长管追到锥形瓶内，核对下端与液面的相对位置。",
+      "step_ids": [
+        "S04",
+        "S06"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "导管",
+      "definition": "把发生装置产生的气体引入集气瓶的管路。",
+      "observation": "沿气路检查连接，并确认出口已伸入集气瓶。",
+      "step_ids": [
+        "S02",
+        "S04",
+        "S07",
+        "S10"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "集气瓶",
+      "definition": "用来收集和暂存气体的广口容器。",
+      "observation": "跟踪同一瓶的瓶口、导管出口、验满木条及盖片。",
+      "step_ids": [
+        "S02",
+        "S07",
+        "S09",
+        "S10"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "量筒",
+      "definition": "用刻度量取稀盐酸，本实验目标体积约为 20 mL。",
+      "observation": "量筒平放，视线与凹液面最低处齐平时读取刻度。",
+      "step_ids": [
+        "S03",
+        "S05"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "胶头滴管",
+      "definition": "用胶头控制液滴，接近目标体积时可少量补加。",
+      "observation": "需要补足时观察是否逐滴加液，并核对最后液面。",
+      "step_ids": [
+        "S05"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "酒精灯与木条",
+      "definition": "酒精灯用于点燃木条，燃着的木条用于验满。",
+      "observation": "从点燃到移向瓶口连续观察木条的火焰。",
+      "step_ids": [
+        "S08",
+        "S09"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "玻璃片",
+      "definition": "用于验满后覆盖集气瓶口。",
+      "observation": "导管移出后观察盖片是否及时盖好，集气瓶是否正放。",
+      "step_ids": [
+        "S10"
+      ]
+    },
+    {
+      "category": "材料",
+      "term": "石灰石与稀盐酸",
+      "definition": "本实验用于产生二氧化碳的两种反应物。",
+      "observation": "核对所取固体和液体的容器标签，再追踪各自进入锥形瓶的过程。",
+      "step_ids": [
+        "S01",
+        "S03",
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "块状固体装瓶",
+      "definition": "平放锥形瓶，使石灰石沿内壁滑向瓶底。",
+      "observation": "观察石块从瓶口到瓶底的轨迹。",
+      "step_ids": [
+        "S01"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "瓶塞倒放与持瓶倾倒",
+      "definition": "取下瓶塞时使内侧朝上，持瓶倒液时标签朝向手心。",
+      "observation": "分别观察瓶塞的着桌面和标签相对手掌的朝向。",
+      "step_ids": [
+        "S03"
+      ]
+    },
+    {
+      "category": "量与状态",
+      "term": "液封",
+      "definition": "长颈漏斗的下端浸在反应液中，阻止生成的气体从漏斗逸出。",
+      "observation": "同时看到漏斗下端与液面，才能判定是否浸没。",
+      "step_ids": [
+        "S06"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "向上排空气法",
+      "definition": "二氧化碳从瓶内较低处进入，使原有空气向上从瓶口排出。",
+      "observation": "瓶口朝上，导管伸入瓶内，收集时瓶口留有排气通道。",
+      "step_ids": [
+        "S02",
+        "S07"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "验满",
+      "definition": "检验所收集气体是否已充满容器。本实验通过瓶口处木条的火焰变化判断二氧化碳是否已满。",
+      "observation": "确认木条到达瓶口前仍燃烧，随后在瓶口熄灭；还要看清是否有人吹或甩动木条。",
+      "step_ids": [
+        "S09"
+      ]
+    }
+  ],
+  "prerequisite_view": "steps_only"
+}

@@ -1,0 +1,754 @@
+{
+  "experiment_id": "coffee_01",
+  "name": "冰美式制作",
+  "graph_type": "directed_acyclic",
+  "dependency_rule": "all_predecessors_required",
+  "phases": [
+    {
+      "id": "P1",
+      "name": "备齐物料与器具"
+    },
+    {
+      "id": "P2",
+      "name": "洗手与清洁器具"
+    },
+    {
+      "id": "P3",
+      "name": "准备冰水杯"
+    },
+    {
+      "id": "P4",
+      "name": "清洁手柄与称粉"
+    },
+    {
+      "id": "P5",
+      "name": "布粉"
+    },
+    {
+      "id": "P6",
+      "name": "压粉"
+    },
+    {
+      "id": "P7",
+      "name": "空排水与擦拭沥水盘"
+    },
+    {
+      "id": "P8",
+      "name": "量杯去皮"
+    },
+    {
+      "id": "P9",
+      "name": "挂手柄与启动萃取"
+    },
+    {
+      "id": "P10",
+      "name": "接取浓缩液"
+    },
+    {
+      "id": "P11",
+      "name": "混合与搅拌"
+    },
+    {
+      "id": "P12",
+      "name": "摆盘与服务接待"
+    },
+    {
+      "id": "P13",
+      "name": "清洁与复位"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S01",
+      "name": "备齐物料与器具",
+      "description": "取齐直筒玻璃杯、吧勺、吸管和量杯。",
+      "action_ids": [
+        "A1"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "洗手与清洁器具",
+      "description": "洗手、洗器具，用对应的抹布擦干。",
+      "action_ids": [
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "准备冰水杯",
+      "description": "直筒杯装满冰块，接直饮水至八分满。",
+      "action_ids": [
+        "A7",
+        "A8"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "清洁手柄与称粉",
+      "description": "清洁手柄，上秤去皮，手动接粉 17.8–18.2 g。",
+      "action_ids": [
+        "A9",
+        "A10",
+        "A11"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "布粉",
+      "description": "正确使用布粉器，将咖啡粉布匀。",
+      "action_ids": [
+        "A12",
+        "A13"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "压粉",
+      "description": "正确使用压粉器，力度适当，粉层均匀。",
+      "action_ids": [
+        "A14",
+        "A15",
+        "A16"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "空排水与擦拭沥水盘",
+      "description": "挂手柄前空排水约 3 秒，再用蓝色抹布擦拭沥水盘。",
+      "action_ids": [
+        "A17",
+        "A18"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "量杯去皮",
+      "description": "接取浓缩液前，将量杯放在电子秤上去皮。",
+      "action_ids": [
+        "A19",
+        "A20"
+      ]
+    },
+    {
+      "id": "S09",
+      "name": "挂手柄与启动萃取",
+      "description": "挂紧手柄，约 5 秒后按下萃取键。",
+      "action_ids": [
+        "A21",
+        "A22"
+      ]
+    },
+    {
+      "id": "S10",
+      "name": "接取浓缩液",
+      "description": "按键至流完 20–30 秒，接取 34–38 g，避免外洒。",
+      "action_ids": [
+        "A23",
+        "A24"
+      ]
+    },
+    {
+      "id": "S11",
+      "name": "混合与搅拌",
+      "description": "将浓缩液倒入直筒杯的冰水中，用搅拌棒拌匀。",
+      "action_ids": [
+        "A25",
+        "A26"
+      ]
+    },
+    {
+      "id": "S12",
+      "name": "摆盘与服务接待",
+      "description": "规范摆盘，配齐吸管、纸巾，礼貌递送饮品。",
+      "action_ids": [
+        "A27",
+        "A28"
+      ]
+    },
+    {
+      "id": "S13",
+      "name": "清洁与复位",
+      "description": "清洗工具并归位，清洁台面和抹布。",
+      "action_ids": [
+        "A29",
+        "A30",
+        "A31",
+        "A32"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "S01",
+      "target": "S02"
+    },
+    {
+      "source": "S02",
+      "target": "S03"
+    },
+    {
+      "source": "S02",
+      "target": "S04"
+    },
+    {
+      "source": "S04",
+      "target": "S05"
+    },
+    {
+      "source": "S05",
+      "target": "S06"
+    },
+    {
+      "source": "S02",
+      "target": "S07"
+    },
+    {
+      "source": "S02",
+      "target": "S08"
+    },
+    {
+      "source": "S06",
+      "target": "S09"
+    },
+    {
+      "source": "S07",
+      "target": "S09"
+    },
+    {
+      "source": "S08",
+      "target": "S10"
+    },
+    {
+      "source": "S09",
+      "target": "S10"
+    },
+    {
+      "source": "S03",
+      "target": "S11"
+    },
+    {
+      "source": "S10",
+      "target": "S11"
+    },
+    {
+      "source": "S11",
+      "target": "S12"
+    },
+    {
+      "source": "S11",
+      "target": "S13"
+    }
+  ],
+  "global_constraints": [],
+  "actions": [
+    {
+      "id": "A1",
+      "name": "备齐直筒玻璃杯、吧勺、吸管和量杯",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_1"
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "洗手",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_2"
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "清洗杯子、量杯和搅拌器具",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_3"
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "用口布擦干洗净的器具",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_4"
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "用灰色抹布擦干双手",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_5"
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "按用途使用抹布，用后妥善放置",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_6",
+        "errotype_7"
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "不用手直接取冰，将直筒玻璃杯装满冰块",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_8",
+        "errotype_9",
+        "errotype_10"
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "接直饮水至八分满，避免飞溅",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_11",
+        "errotype_12",
+        "errotype_13",
+        "errotype_14"
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "清洁咖啡手柄",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_15"
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "将手柄放在电子秤上去皮",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_16"
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "手动接粉，称取 17.8–18.2 g 咖啡粉",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_17",
+        "errotype_18"
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "用布粉器布粉，避免粉末外溢",
+      "phase_id": "P5",
+      "error_type_ids": [
+        "errotype_19",
+        "errotype_21"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "将粉层分布均匀",
+      "phase_id": "P5",
+      "error_type_ids": [
+        "errotype_20"
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "正确使用压粉器，避免粉末外溢",
+      "phase_id": "P6",
+      "error_type_ids": [
+        "errotype_22"
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "均匀施力，使粉饼表面平整",
+      "phase_id": "P6",
+      "error_type_ids": [
+        "errotype_23"
+      ]
+    },
+    {
+      "id": "A16",
+      "name": "控制压粉力度，使粉饼松紧适当",
+      "phase_id": "P6",
+      "error_type_ids": [
+        "errotype_24",
+        "errotype_25"
+      ]
+    },
+    {
+      "id": "A17",
+      "name": "挂手柄前空排水约 3 秒",
+      "phase_id": "P7",
+      "error_type_ids": [
+        "errotype_26",
+        "errotype_27"
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "空排水后用蓝色抹布擦拭沥水盘",
+      "phase_id": "P7",
+      "error_type_ids": [
+        "errotype_28"
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "将量杯放在电子秤上去皮",
+      "phase_id": "P8",
+      "error_type_ids": [
+        "errotype_29"
+      ]
+    },
+    {
+      "id": "A20",
+      "name": "让量杯就位，用电子秤称量接取的浓缩液",
+      "phase_id": "P8",
+      "error_type_ids": [
+        "errotype_30"
+      ]
+    },
+    {
+      "id": "A21",
+      "name": "挂上手柄并锁紧",
+      "phase_id": "P9",
+      "error_type_ids": [
+        "errotype_31",
+        "errotype_32"
+      ]
+    },
+    {
+      "id": "A22",
+      "name": "挂好后约 5 秒按下萃取键",
+      "phase_id": "P9",
+      "error_type_ids": [
+        "errotype_33"
+      ]
+    },
+    {
+      "id": "A23",
+      "name": "从按键到咖啡液流完计时，目标 20–30 秒",
+      "phase_id": "P10",
+      "error_type_ids": [],
+      "annotation_note": "原量规仅设时长要求，无独立错误码"
+    },
+    {
+      "id": "A24",
+      "name": "用量杯接取 34–38 g 浓缩液，避免外洒",
+      "phase_id": "P10",
+      "error_type_ids": [
+        "errotype_34",
+        "errotype_35"
+      ]
+    },
+    {
+      "id": "A25",
+      "name": "将浓缩液倒入装有冰水的直筒杯",
+      "phase_id": "P11",
+      "error_type_ids": [
+        "errotype_36"
+      ]
+    },
+    {
+      "id": "A26",
+      "name": "用搅拌棒搅匀",
+      "phase_id": "P11",
+      "error_type_ids": [
+        "errotype_37"
+      ]
+    },
+    {
+      "id": "A27",
+      "name": "规范摆盘，配齐吸管和纸巾",
+      "phase_id": "P12",
+      "error_type_ids": [
+        "errotype_38"
+      ]
+    },
+    {
+      "id": "A28",
+      "name": "按礼仪递送饮品、接待顾客",
+      "phase_id": "P12",
+      "error_type_ids": [
+        "errotype_39"
+      ]
+    },
+    {
+      "id": "A29",
+      "name": "清洗所有用过的工具，逐件确认洁净",
+      "phase_id": "P13",
+      "error_type_ids": [
+        "errotype_40",
+        "errotype_41"
+      ]
+    },
+    {
+      "id": "A30",
+      "name": "将洗净的工具放回原位",
+      "phase_id": "P13",
+      "error_type_ids": [
+        "errotype_42"
+      ]
+    },
+    {
+      "id": "A31",
+      "name": "清洁工作台面上的咖啡粉渍",
+      "phase_id": "P13",
+      "error_type_ids": [
+        "errotype_43"
+      ]
+    },
+    {
+      "id": "A32",
+      "name": "清洗并收好用过的抹布",
+      "phase_id": "P13",
+      "error_type_ids": [
+        "errotype_44"
+      ]
+    }
+  ],
+  "error_types": [
+    {
+      "id": "errotype_1",
+      "display_code": "E01",
+      "label": "物料、器具拿取不完整"
+    },
+    {
+      "id": "errotype_2",
+      "display_code": "E02",
+      "label": "未洗手"
+    },
+    {
+      "id": "errotype_3",
+      "display_code": "E03",
+      "label": "器具清洁有遗漏"
+    },
+    {
+      "id": "errotype_4",
+      "display_code": "E04",
+      "label": "洗了未用口布把器具擦干"
+    },
+    {
+      "id": "errotype_5",
+      "display_code": "E05",
+      "label": "未用灰色抹布把手擦干"
+    },
+    {
+      "id": "errotype_6",
+      "display_code": "E06",
+      "label": "抹布使用错误"
+    },
+    {
+      "id": "errotype_7",
+      "display_code": "E07",
+      "label": "抹布乱扔"
+    },
+    {
+      "id": "errotype_8",
+      "display_code": "E08",
+      "label": "冰块太少"
+    },
+    {
+      "id": "errotype_9",
+      "display_code": "E09",
+      "label": "冰块太多，溢出来"
+    },
+    {
+      "id": "errotype_10",
+      "display_code": "E10",
+      "label": "用手去拿冰块"
+    },
+    {
+      "id": "errotype_11",
+      "display_code": "E11",
+      "label": "接的不是直饮水"
+    },
+    {
+      "id": "errotype_12",
+      "display_code": "E12",
+      "label": "接水的时候明显飞溅"
+    },
+    {
+      "id": "errotype_13",
+      "display_code": "E13",
+      "label": "水量太少，不足八分满"
+    },
+    {
+      "id": "errotype_14",
+      "display_code": "E14",
+      "label": "水量太多，超过八分满"
+    },
+    {
+      "id": "errotype_15",
+      "display_code": "E15",
+      "label": "咖啡手柄未清洁"
+    },
+    {
+      "id": "errotype_16",
+      "display_code": "E16",
+      "label": "手柄未去皮"
+    },
+    {
+      "id": "errotype_17",
+      "display_code": "E17",
+      "label": "咖啡粉撒出来了"
+    },
+    {
+      "id": "errotype_18",
+      "display_code": "E18",
+      "label": "咖啡粉重量不在17.8-18.2g之间"
+    },
+    {
+      "id": "errotype_19",
+      "display_code": "E19",
+      "label": "布粉器使用不当，导致咖啡粉外溢严重"
+    },
+    {
+      "id": "errotype_20",
+      "display_code": "E20",
+      "label": "布粉不均匀"
+    },
+    {
+      "id": "errotype_21",
+      "display_code": "E21",
+      "label": "未布粉"
+    },
+    {
+      "id": "errotype_22",
+      "display_code": "E22",
+      "label": "压粉使用不当，导致咖啡粉外溢严重"
+    },
+    {
+      "id": "errotype_23",
+      "display_code": "E23",
+      "label": "压粉用力不均匀，导致粉饼不平"
+    },
+    {
+      "id": "errotype_24",
+      "display_code": "E24",
+      "label": "压粉太用力，导致粉饼太实"
+    },
+    {
+      "id": "errotype_25",
+      "display_code": "E25",
+      "label": "压粉力度不足，导致粉饼太松"
+    },
+    {
+      "id": "errotype_26",
+      "display_code": "E26",
+      "label": "挂手柄之前，未先空排水"
+    },
+    {
+      "id": "errotype_27",
+      "display_code": "E27",
+      "label": "空排水时间过长，超出了6秒"
+    },
+    {
+      "id": "errotype_28",
+      "display_code": "E28",
+      "label": "空排水后，未用蓝色抹布擦拭沥水盘"
+    },
+    {
+      "id": "errotype_29",
+      "display_code": "E29",
+      "label": "忘记去皮"
+    },
+    {
+      "id": "errotype_30",
+      "display_code": "E30",
+      "label": "直接用量杯接，忘记用电子秤精准接取"
+    },
+    {
+      "id": "errotype_31",
+      "display_code": "E31",
+      "label": "挂不上去手柄"
+    },
+    {
+      "id": "errotype_32",
+      "display_code": "E32",
+      "label": "手柄没挂紧"
+    },
+    {
+      "id": "errotype_33",
+      "display_code": "E33",
+      "label": "挂上手柄后，未及时按下萃取键"
+    },
+    {
+      "id": "errotype_34",
+      "display_code": "E34",
+      "label": "咖啡克数不符合标准"
+    },
+    {
+      "id": "errotype_35",
+      "display_code": "E35",
+      "label": "咖啡液外撒"
+    },
+    {
+      "id": "errotype_36",
+      "display_code": "E36",
+      "label": "咖啡液外撒"
+    },
+    {
+      "id": "errotype_37",
+      "display_code": "E37",
+      "label": "并未搅拌"
+    },
+    {
+      "id": "errotype_38",
+      "display_code": "E38",
+      "label": "出品摆盘不规范，忘记放吸管或纸巾"
+    },
+    {
+      "id": "errotype_39",
+      "display_code": "E39",
+      "label": "服务接待不符合礼仪要求"
+    },
+    {
+      "id": "errotype_40",
+      "display_code": "E40",
+      "label": "使用过的工具没有全部完成清洁，出现遗漏情况"
+    },
+    {
+      "id": "errotype_41",
+      "display_code": "E41",
+      "label": "使用过的工具没有清洁干净"
+    },
+    {
+      "id": "errotype_42",
+      "display_code": "E42",
+      "label": "清洁过的工具没有放回原位"
+    },
+    {
+      "id": "errotype_43",
+      "display_code": "E43",
+      "label": "工作台面有明显咖啡粉渍"
+    },
+    {
+      "id": "errotype_44",
+      "display_code": "E44",
+      "label": "使用过的抹布随处乱扔，未清洁"
+    }
+  ],
+  "notes": [
+    {
+      "title": "计时说明",
+      "text": "第 10 步从按下萃取键计时至咖啡液流完。20–30 秒是达标条件，原表未为时长偏差单列错误编号。"
+    },
+    {
+      "title": "共用电子秤",
+      "text": "第 4 步与第 8 步使用同一台秤时需错开，先后顺序不限。",
+      "step_ids": [
+        "S04",
+        "S08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,678 @@
+{
+  "experiment_id": "chem_01",
+  "name": "粗盐溶解",
+  "graph_type": "directed_acyclic",
+  "dependency_rule": "all_predecessors_required",
+  "phases": [
+    {
+      "id": "P1",
+      "name": "取盐与称量"
+    },
+    {
+      "id": "P2",
+      "name": "量取蒸馏水"
+    },
+    {
+      "id": "P3",
+      "name": "转移、搅拌与判定溶解"
+    },
+    {
+      "id": "P4",
+      "name": "全程安全与实验收尾"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "S01",
+      "name": "称量粗盐",
+      "description": "放称量纸并去皮，再取盐称至 2.8～3.2 g。如有余盐，单独处理。",
+      "action_ids": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6"
+      ]
+    },
+    {
+      "id": "S02",
+      "name": "量取蒸馏水",
+      "description": "向量筒加水至 20 mL；量筒平放，平视凹液面最低处。",
+      "action_ids": [
+        "A7",
+        "A8",
+        "A9",
+        "A10",
+        "A11"
+      ]
+    },
+    {
+      "id": "S03",
+      "name": "将粗盐转入烧杯",
+      "description": "将称好的粗盐全部转入烧杯。",
+      "action_ids": [
+        "A12"
+      ]
+    },
+    {
+      "id": "S04",
+      "name": "将水转入烧杯",
+      "description": "将量取的水全部转入同一烧杯。",
+      "action_ids": [
+        "A13"
+      ]
+    },
+    {
+      "id": "S05",
+      "name": "搅拌并判定溶解终点",
+      "description": "盐和水均已转入后再搅拌，观察氯化钠晶体是否消失；泥沙不计。",
+      "action_ids": [
+        "A14",
+        "A15"
+      ]
+    },
+    {
+      "id": "S06",
+      "name": "处理固体和废液",
+      "description": "分别处理剩余固体和实验废液。",
+      "action_ids": [
+        "A17"
+      ]
+    },
+    {
+      "id": "S07",
+      "name": "清洗并归位",
+      "description": "清洗使用过的仪器，将器材和药品放回原位。",
+      "action_ids": [
+        "A18",
+        "A19"
+      ]
+    },
+    {
+      "id": "S08",
+      "name": "清理台面",
+      "description": "清除桌面上残留的粗盐颗粒和液体。",
+      "action_ids": [
+        "A20"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "S01",
+      "target": "S03"
+    },
+    {
+      "source": "S02",
+      "target": "S04"
+    },
+    {
+      "source": "S03",
+      "target": "S05"
+    },
+    {
+      "source": "S04",
+      "target": "S05"
+    },
+    {
+      "source": "S05",
+      "target": "S06"
+    },
+    {
+      "source": "S06",
+      "target": "S07"
+    },
+    {
+      "source": "S06",
+      "target": "S08"
+    }
+  ],
+  "global_constraints": [
+    {
+      "scope": "all_steps",
+      "name": "药品取用安全",
+      "description": "贯穿上述步骤：全程不得品尝实验用粗盐。",
+      "action_ids": [
+        "A16"
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "A1",
+      "name": "在天平上放置称量纸",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_1"
+      ]
+    },
+    {
+      "id": "A2",
+      "name": "放纸后按去皮键",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_2"
+      ]
+    },
+    {
+      "id": "A3",
+      "name": "打开粗盐试剂瓶并倒放瓶塞",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_3"
+      ]
+    },
+    {
+      "id": "A4",
+      "name": "用药匙取盐，轻拍手腕向称量纸加样",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_4",
+        "errotype_5",
+        "errotype_6",
+        "errotype_7"
+      ]
+    },
+    {
+      "id": "A5",
+      "name": "确认最终质量在 2.8～3.2 g 内",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_8",
+        "errotype_9",
+        "errotype_10"
+      ]
+    },
+    {
+      "id": "A6",
+      "name": "处理取出的多余粗盐",
+      "phase_id": "P1",
+      "error_type_ids": [
+        "errotype_11"
+      ]
+    },
+    {
+      "id": "A7",
+      "name": "打开水瓶并倒放瓶塞",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_3"
+      ]
+    },
+    {
+      "id": "A8",
+      "name": "持瓶倾倒时将标签朝向手心",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_12",
+        "errotype_13"
+      ]
+    },
+    {
+      "id": "A9",
+      "name": "向量筒加水至目标体积 20 mL",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_14",
+        "errotype_15",
+        "errotype_16"
+      ]
+    },
+    {
+      "id": "A10",
+      "name": "将量筒平放在桌面上再读数",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_17",
+        "errotype_18"
+      ]
+    },
+    {
+      "id": "A11",
+      "name": "平视凹液面最低处读取体积",
+      "phase_id": "P2",
+      "error_type_ids": [
+        "errotype_19",
+        "errotype_20",
+        "errotype_21",
+        "errotype_22"
+      ]
+    },
+    {
+      "id": "A12",
+      "name": "将称好的粗盐全部转入烧杯",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_23"
+      ]
+    },
+    {
+      "id": "A13",
+      "name": "将量取的水全部转入与粗盐相同的烧杯",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_24"
+      ]
+    },
+    {
+      "id": "A14",
+      "name": "用玻璃棒在烧杯内搅拌",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_25",
+        "errotype_26",
+        "errotype_27"
+      ]
+    },
+    {
+      "id": "A15",
+      "name": "持续搅拌并检查氯化钠晶体是否消失（泥沙不计）",
+      "phase_id": "P3",
+      "error_type_ids": [
+        "errotype_28",
+        "errotype_29",
+        "errotype_30"
+      ],
+      "annotation_note": "以氯化钠晶体消失为准，残留泥沙不能单独作为未溶解的依据。"
+    },
+    {
+      "id": "A16",
+      "name": "遵守药品取用安全要求（全程）",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_31",
+        "errotype_32"
+      ],
+      "annotation_note": "适用于全部步骤。全程不得品尝实验用粗盐，录像缺段时仅评价可见时段。"
+    },
+    {
+      "id": "A17",
+      "name": "分别处理剩余固体和实验废液",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_33",
+        "errotype_34"
+      ]
+    },
+    {
+      "id": "A18",
+      "name": "清洗使用过的仪器",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_35"
+      ]
+    },
+    {
+      "id": "A19",
+      "name": "将器材及药品归位",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_36",
+        "errotype_37"
+      ]
+    },
+    {
+      "id": "A20",
+      "name": "检查并清理台面",
+      "phase_id": "P4",
+      "error_type_ids": [
+        "errotype_38",
+        "errotype_39",
+        "errotype_40"
+      ]
+    }
+  ],
+  "error_types": [
+    {
+      "id": "errotype_1",
+      "display_code": "E01",
+      "label": "未放称量纸就开始称量",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_2",
+      "display_code": "E02",
+      "label": "放置称量纸后未按去皮键",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_3",
+      "display_code": "E03",
+      "label": "瓶塞未倒放",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_4",
+      "display_code": "E04",
+      "label": "用药匙敲击称量纸代替轻拍手腕",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_5",
+      "display_code": "E05",
+      "label": "药匙触碰天平面板，干扰称量",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_6",
+      "display_code": "E06",
+      "label": "粗盐洒在天平上",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_7",
+      "display_code": "E07",
+      "label": "粗盐洒在桌面上",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_8",
+      "display_code": "E08",
+      "label": "最终称量低于 2.8 g",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_9",
+      "display_code": "E09",
+      "label": "最终称量高于 3.2 g",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_10",
+      "display_code": "E10",
+      "label": "录像：称量结束时的天平示数不可辨认"
+    },
+    {
+      "id": "errotype_11",
+      "display_code": "E11",
+      "label": "把已取出的多余粗盐放回原试剂瓶",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_12",
+      "display_code": "E12",
+      "label": "倾倒时标签未朝向手心",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_13",
+      "display_code": "E13",
+      "label": "录像：瓶身标签朝向不可见"
+    },
+    {
+      "id": "errotype_14",
+      "display_code": "E14",
+      "label": "最终水量超过目标体积",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_15",
+      "display_code": "E15",
+      "label": "最终水量低于目标体积",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_16",
+      "display_code": "E16",
+      "label": "倒水时液体洒落台面",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_17",
+      "display_code": "E17",
+      "label": "手持量筒读数",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_18",
+      "display_code": "E18",
+      "label": "量筒倾斜时读数",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_19",
+      "display_code": "E19",
+      "label": "从液面上方俯视读数",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_20",
+      "display_code": "E20",
+      "label": "从液面下方仰视读数",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_21",
+      "display_code": "E21",
+      "label": "录像：量筒刻度不可辨认"
+    },
+    {
+      "id": "errotype_22",
+      "display_code": "E22",
+      "label": "录像：看不到视线高度，无法判断是否平视"
+    },
+    {
+      "id": "errotype_23",
+      "display_code": "E23",
+      "label": "粗盐未全部转入烧杯",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_24",
+      "display_code": "E24",
+      "label": "量取的水未全部转入烧杯",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_25",
+      "display_code": "E25",
+      "label": "玻璃棒撞击烧杯壁",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_26",
+      "display_code": "E26",
+      "label": "搅拌使液体飞溅",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_27",
+      "display_code": "E27",
+      "label": "录像：搅拌过程不可见"
+    },
+    {
+      "id": "errotype_28",
+      "display_code": "E28",
+      "label": "仍有氯化钠晶体时就停止搅拌",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_29",
+      "display_code": "E29",
+      "label": "未经检查就判定溶解完成",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_30",
+      "display_code": "E30",
+      "label": "录像：杯底晶体不可辨认"
+    },
+    {
+      "id": "errotype_31",
+      "display_code": "E31",
+      "label": "品尝实验用粗盐",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_32",
+      "display_code": "E32",
+      "label": "录像：实验过程未拍全，无法评价全程安全"
+    },
+    {
+      "id": "errotype_33",
+      "display_code": "E33",
+      "label": "随意丢弃剩余固体",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_34",
+      "display_code": "E34",
+      "label": "随意倾倒实验废液",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_35",
+      "display_code": "E35",
+      "label": "使用过的仪器未清洗",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_36",
+      "display_code": "E36",
+      "label": "仪器未放回原位",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_37",
+      "display_code": "E37",
+      "label": "药品未放回原位",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_38",
+      "display_code": "E38",
+      "label": "结束时桌面仍有粗盐颗粒",
+      "source_label": "双人确认"
+    },
+    {
+      "id": "errotype_39",
+      "display_code": "E39",
+      "label": "结束时桌面仍有液体残留",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_40",
+      "display_code": "E40",
+      "label": "录像：收尾过程未拍全"
+    }
+  ],
+  "notes": [],
+  "glossary": [
+    {
+      "category": "器材",
+      "term": "电子天平",
+      "definition": "通过显示屏读取所加粗盐的质量。",
+      "observation": "找到秤盘、去皮键和显示屏，读取加样结束时稳定的示数。",
+      "step_ids": [
+        "S01"
+      ]
+    },
+    {
+      "category": "耗材",
+      "term": "称量纸",
+      "definition": "垫在秤盘上承接粗盐，称量后可用于转移样品。",
+      "observation": "先看到纸在盘上，再看粗盐落在纸上，最后转入烧杯。",
+      "step_ids": [
+        "S01",
+        "S03"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "药匙",
+      "definition": "取用少量固体试剂的器具。",
+      "observation": "看药匙将盐送到称量纸上方，轻拍手腕使盐落下。",
+      "step_ids": [
+        "S01"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "试剂瓶与瓶塞",
+      "definition": "试剂瓶盛装药品，瓶塞内侧与瓶内物质接触。",
+      "observation": "开瓶后，塞子接触瓶内物质的一面朝上。",
+      "step_ids": [
+        "S01",
+        "S02"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "量筒",
+      "definition": "用刻度量取液体体积的直筒形器具。",
+      "observation": "量筒平放，在 20 mL 附近核对液面和刻度。",
+      "step_ids": [
+        "S02",
+        "S04"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "烧杯",
+      "definition": "接收已称量的粗盐和量取的水，供搅拌溶解。",
+      "observation": "确认盐和水先后进入同一只杯中。",
+      "step_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "category": "器材",
+      "term": "玻璃棒",
+      "definition": "用于在烧杯内搅拌溶液的棒状器具。",
+      "observation": "观察棒在液体中移动、是否撞击杯壁或使液体飞溅。",
+      "step_ids": [
+        "S05"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "去皮",
+      "definition": "将已放称量纸的天平示数归零，使后续示数对应粗盐净质量。",
+      "observation": "顺序是放纸、按去皮键并确认归零、加盐。",
+      "step_ids": [
+        "S01"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "平视凹液面",
+      "definition": "读取量筒时，使视线与凹液面最低处等高。",
+      "observation": "同时看量筒是否直立、眼睛高度和弯月面最低处对应的刻度。",
+      "step_ids": [
+        "S02"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "标签朝向手心",
+      "definition": "持瓶倾倒时让瓶身标签朝向掌心。",
+      "observation": "结合持瓶手与瓶身标签的位置判断；标签被遮挡时无法确认。",
+      "step_ids": [
+        "S02"
+      ]
+    },
+    {
+      "category": "操作",
+      "term": "定量转移",
+      "definition": "把已经称好或量好的样品全部转入目标容器。",
+      "observation": "转移后分别检查称量纸上的余盐及量筒中的余水。",
+      "step_ids": [
+        "S03",
+        "S04"
+      ]
+    },
+    {
+      "category": "判定",
+      "term": "溶解终点",
+      "definition": "指待溶物已完全溶解的状态。本实验的待溶物是粗盐中的氯化钠，泥沙可能继续留在杯底。",
+      "observation": "观察搅拌后杯底的晶体；仅见沉积物但分不清成分时，无法确认终点。",
+      "step_ids": [
+        "S05"
+      ]
+    }
+  ],
+  "prerequisite_view": "steps_only"
+}
