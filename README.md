@@ -1,6 +1,6 @@
 # AssistantBench 实验评测项目
 
-按物理、化学两个学科管理实验。实验代号标识实验类型，同一实验可以有多份第一视角素材，也可以产生多条 Harbor Task。可用素材数量与 Task 数量分别统计。
+AssistantBench 评测实时模型能否从第一视角实验画面和同步原声中确认具体错误，并及时给出指导。实验按物理、化学两个学科管理，同一实验可以有多份素材和多条 task。当前有一个已发布的测电阻 task，以及 Qwen 和 Seed 两条可直接运行的 API 线路。
 
 ## 实验清单
 
@@ -51,7 +51,11 @@ AssistantBench/
 │   ├── rubrics/    # 按学科存放各实验的评分标准
 │   └── raw_videos/ # 按学科和实验存放原始视频
 ├── groundtruth/    # 按学科存放，每个实验一份空 CSV，不含标注
-├── runbench/       # 评测配置，含模型清单文件
+├── runbench/
+│   ├── api_direct/ # Qwen、Seed 实时 API 客户端和共用命令行入口
+│   ├── methods/    # 方法适配器及共用输出字段 output.py
+│   └── model_list_nokey.json
+├── third_party/    # GuideMe 和 ProAssist 外部实现的预留目录
 ├── result/         # 评测结果，按学科和实验代号归档
 ├── tasks/          # Harbor 评测任务
 └── runs/           # 运行轨迹和得分
@@ -77,11 +81,56 @@ config = load_model("vlm_model", "gpt-6.2-sol-openai")
 
 仓库中的 ground truth CSV 均为 0 字节占位文件。建议将真实标注单独保存在私有位置，在模型提交结果后仅向独立的评分进程提供只读访问。模型容器、任务输入、可访问的链接和运行日志中均不应包含标注或其访问凭据。评分器找不到真实标注时，应报告缺少标注并停止评分。
 
-## Harbor 单视频任务
+## 单视频 task
 
-`tasks/phy_01_001/` 对应测电阻素材中录制时间为 `20260421123527` 的视频（335.104 秒）。各方法共用此 task。Docker Compose 中的回放服务以 2 fps 送 JPEG，按同一时间轴每 100 ms 送一包 16 kHz 单声道 PCM16。方法适配器连接环境内的 `ws://replay:8765`，写出与飞书字段一致的 `/app/output/result.jsonl` 和 `log.jsonl`。输入协议见 [任务指令](tasks/phy_01_001/instruction.md)。
+每个 task 使用一个 `tasks/<task_id>/` 目录。当前已发布 1 个，测电阻任务 `phy_01_001` 使用录制时间为 `20260421123527` 的视频（335.104 秒）。Qwen、Seed 和其他方法共用同一 task。[TaskMap](https://my.feishu.cn/wiki/XNDBwJEjuiDMD7ka439csaPBnug?sheet=78d6e8) · [task.toml](tasks/phy_01_001/task.toml)
+
+文本输入为实验名称和含 errotype 编号的量规。回放通过同一条 WebSocket 发送 2 fps JPEG 画面和同步原声。音频为 16 kHz、单声道、小端 PCM16，每 100 ms 一包，完整包为 3,200 字节。方法容器内的回放地址是 `ws://replay:8765`。[任务指令](tasks/phy_01_001/instruction.md)
 
 仓库已包含测电阻量规 `input/rubrics/physics/phy_01_rubric.csv`。运行时，Docker Compose 将它以只读方式挂载到方法容器的 `/app/input/rubric.csv`。
+
+### 本地直接调用 Qwen 或 Seed
+
+两条线路共用入口 `python3 -m runbench.api_direct`，各自使用服务商的实时 API。`runbench/methods/` 中 ProAssist、GuideMe 和自研方法的适配器目前为占位文件。
+
+| `--model` | 服务端模型 | Python 文件 | 密钥环境变量 |
+| --- | --- | --- | --- |
+| `qwen` | `qwen3.8-omni-flash-realtime` | [qwen.py](runbench/api_direct/qwen.py) | `DASHSCOPE_API_KEY` |
+| `seed` | Doubao-Seed-Realtime-1.0，版本 `1.3.0.0` | [seed.py](runbench/api_direct/seed.py) | `VOLCENGINE_SEED_API_KEY` |
+
+使用 Python 3.11+、FFmpeg 和 ffprobe。从仓库根目录安装依赖、配置所选模型的密钥后，在第一个终端启动测电阻任务回放。服务就绪后每个新连接都会从片头重新开始。
+
+```bash
+python3 -m pip install -r runbench/requirements.txt
+export EBENCH_PHY01_VIDEO="$(realpath input/raw_videos/physics/phy_01_raw_videolist/20260421123527_*.mp4)"
+python3 tasks/phy_01_001/environment/replay/replay.py "$EBENCH_PHY01_VIDEO"
+```
+
+第二个终端中选用对应命令。每次重跑时指定新输出目录。
+
+```bash
+python3 -m runbench.api_direct --model qwen --experiment 测电阻 \
+  --rubric input/rubrics/physics/phy_01_rubric.csv \
+  --output-dir result/physics/phy_01/qwen_direct/run01
+
+python3 -m runbench.api_direct --model seed --experiment 测电阻 \
+  --rubric input/rubrics/physics/phy_01_rubric.csv \
+  --output-dir result/physics/phy_01/seed_direct/run01
+```
+
+客户端默认连接 `ws://127.0.0.1:8765`，可用 `--replay-url` 指定已有回放服务。空闲时默认每积累 2 秒新输入触发一次判断，可用 `--decision-interval-s` 调整。模型生成时继续转发音视频，片尾提交剩余输入。Seed 还支持服务端自动开启或打断一轮，日志中的 `trigger` 标明触发来源。客户端主动提交时，`observed_until_s` 取提交截止点；Seed 自动开轮时取收到开轮事件前已发送的最后一个媒体时间戳，这是客户端可观测的上界。
+
+两个模型都通过工具调用上报自己的判断和错误编号。只有模型选择指导且编号存在于量规中，客户端才展示这一轮面向学生的反馈。文字与音频来自同一次反馈回复。模型明确选择沉默时记为 `silent`；跳过结构化判断、指导编号无效或缺少配对的音频与文字时记为 `failed`，原因写入日志。[共用字段定义](runbench/methods/output.py) · [飞书字段说明](https://my.feishu.cn/wiki/LgenwoXGNioiepks6J0cEVGanie)
+
+| 输出目录中的文件 | 内容 |
+| --- | --- |
+| `result.jsonl` | 每次判断一行，共 14 列，对应飞书 [qwen_result](https://my.feishu.cn/wiki/OWWzw813uiBbdikM8RXckxkanLb?sheet=8b54c9)。记录指导、沉默和失败，文字原话在 `feedback_content`。 |
+| `log.jsonl` | 每个运行事件一行，共 8 列，对应飞书 [qwen_log](https://my.feishu.cn/wiki/OWWzw813uiBbdikM8RXckxkanLb?sheet=5YDZ7O)。与结果表通过 `decision_id` 关联，反馈事件记录服务端的 `response_id`。 |
+| `audio/<decision_id>.wav` | 模型原生返回的 24 kHz 单声道 PCM16 音频，客户端加上 WAV 文件头。`feedback_rawaudio` 保存相对路径。 |
+
+命令行在收齐文字与音频后展示文字、保存音频。`feedback_time` 记录文字在终端展示的视频秒数，`feedback_start_end_time` 两端取该时刻。测量扬声器播放起止需要在实际播放客户端记录。飞书表格用于对照字段，这些命令的运行产物写入本地输出目录。
+
+### 使用 Harbor 评分
 
 使用 Harbor 0.28、Docker Compose 以及已接入 Harbor 的方法适配器。在项目根目录设置视频与教师标注文件的绝对路径：
 
