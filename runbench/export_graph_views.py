@@ -3,6 +3,7 @@
 import argparse
 import csv
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -14,8 +15,8 @@ WORKBOOKS = {
     "prerequisites": ("WXgjwknrliaFuEkPV5hc46Kzn8g", {
         "phy_01": "4a1afd", "phy_02": "22lnNF", "chem_01": "tDNkpY", "chem_02": "5XIjTh",
     }),
-    "step_rubric": ("LhKQwgA98iXJxtkhjIFcFLisnne", {
-        "phy_01": "906023", "phy_02": "C5MhCe", "chem_01": "rJOVWo", "chem_02": "hhGhAE",
+    "step_rubric": ("TEgOwhro6isqBJkD74CcUwZonjb", {
+        "phy_01": "239bee", "phy_02": "4Hrv8w", "chem_01": "fdOEda", "chem_02": "VgwlhL",
     }),
     "glossary": ("MqgAwmNhIi3N3oktqYvc5fVVnKd", {
         "phy_01": "464db8", "phy_02": "4erYhK", "chem_01": "k6gxHW", "chem_02": "EMG92a",
@@ -54,6 +55,80 @@ def index_by_id(records):
     if len(indexed) != len(records):
         raise ValueError("Duplicate IDs in the graph")
     return indexed
+
+
+def apply_rubric(graph, rows):
+    """Use rawrubric for action requirements and unique checks, retaining graph annotations."""
+    phases = index_by_id(graph["phases"])
+    nodes = index_by_id(graph["nodes"] + graph["global_constraints"])
+    actions = index_by_id(graph["actions"])
+    requirements, errors = {}, {}
+    for action in actions.values():
+        action["error_type_ids"] = []
+    for row in rows:
+        phase_id, phase_name = row["phase"].split(" ", 1)
+        node_id, node_name = row["node"].split(" ", 1)
+        action_id, requirement = row["action"].split(" ", 1)
+        action = actions[action_id]
+        node = nodes[node_id]
+        if (phase_name != phases[phase_id]["name"] or node_name != node["name"]
+                or action["phase_id"] != phase_id or action_id not in node["action_ids"]
+                or not requirement or requirements.setdefault(action_id, requirement) != requirement):
+            raise ValueError(f"量规与任务图不一致：{row}")
+        action["name"] = requirement
+        text = row["error type"]
+        if text.startswith("— "):
+            action["annotation_note"] = text[2:]
+            continue
+        match = re.fullmatch(r"\[(errotype_[1-9]\d*)\] ([^〔〕]+)(?:〔([^〔〕]+)〕)?", text)
+        if not match or match[1] in errors:
+            raise ValueError(f"错误编号重复或格式不正确：{text}")
+        error_id, label, source = match.groups()
+        error = {"id": error_id, "label": label}
+        if source:
+            error["source_label"] = source
+        errors[error_id] = error
+        action["error_type_ids"].append(error_id)
+    if requirements.keys() != actions.keys() or not errors.keys() >= index_by_id(graph["error_types"]).keys():
+        raise ValueError(f"{graph['experiment_id']} 飞书量规缺少动作或检查项")
+    graph["error_types"] = sorted(errors.values(), key=lambda item: int(item["id"].split("_")[1]))
+
+
+def node_ref(value):
+    """Normalize step references at the boundary of the prerequisite and glossary sheets."""
+    if not re.fullmatch(r"[SN]0*[1-9]\d*", value):
+        raise ValueError(f"步骤编号无效：{value}")
+    return f"N{int(value[1:])}"
+
+
+def apply_references(graph, view, rows):
+    if view == "step_rubric":
+        apply_rubric(graph, rows)
+    elif view == "prerequisites":
+        nodes = index_by_id(graph["nodes"])
+        edges = []
+        for row in rows:
+            target = node_ref(row["step_id"])
+            if nodes.pop(target)["name"] != row["step_name"]:
+                raise ValueError(f"前置表与任务图步骤不一致：{target}")
+            for source in row["predecessor_ids"].split(","):
+                if source:
+                    edges.append({"source": node_ref(source), "target": target})
+        if nodes:
+            raise ValueError(f"前置表缺少步骤：{list(nodes)}")
+        graph["edges"] = edges
+    elif view == "glossary":
+        terms = []
+        for row in rows:
+            refs = row["step_ids"]
+            if refs == "全程":
+                row.update(scope="all_steps", step_ids=[])
+            else:
+                row["step_ids"] = [node_ref(value) for value in refs.split()]
+            terms.append(row)
+        if not terms:
+            raise ValueError("术语表为空")
+        graph["glossary"] = terms
 
 
 def append_actions(rows, step, action_ids, actions, phases, errors):
@@ -123,6 +198,8 @@ def render_views(path):
         if constraint["scope"] != "all_steps":
             raise ValueError(f"Unsupported constraint scope in {path.name}")
         row = {"记录类型": "全程要求", "名称": constraint["name"], "说明": constraint["description"]}
+        if "id" in constraint:
+            row["步骤编号"] = constraint["id"]
         if not steps_only:
             table.append(row)
         append_actions(rubric, row, constraint["action_ids"], actions, phases, errors)
@@ -172,20 +249,24 @@ def render_views(path):
     return views
 
 
+def write_view(path, columns, rows, *, line_ending="\n"):
+    with path.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=columns, lineterminator=line_ending)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
 def export_graph_files(*, include_linked):
     for path in sorted(GRAPH_DIR.glob("*_graph.json")):
         experiment = path.stem.removesuffix("_graph")
-        if not include_linked and experiment in WORKBOOKS["step_rubric"][1]:
+        linked = experiment in WORKBOOKS["step_rubric"][1]
+        if not include_linked and linked:
             continue
-        for suffix, (columns, rows) in render_views(path).items():
-            output = path.with_name(f"{experiment}_{suffix}.csv")
-            with tempfile.NamedTemporaryFile(
-                mode="w", dir=GRAPH_DIR, encoding="utf-8-sig", newline="", delete=False
-            ) as stream:
-                writer = csv.DictWriter(stream, fieldnames=columns)
-                writer.writeheader()
-                writer.writerows(rows)
-            Path(stream.name).replace(output)
+        with tempfile.TemporaryDirectory(dir=GRAPH_DIR) as temp:
+            for suffix, (columns, rows) in render_views(path).items():
+                output = Path(temp) / f"{experiment}_{suffix}.csv"
+                write_view(output, columns, rows, line_ending="\n" if linked else "\r\n")
+                output.replace(GRAPH_DIR / output.name)
 
 
 def download_live_csv(view, experiment, directory):
@@ -193,7 +274,8 @@ def download_live_csv(view, experiment, directory):
     wiki, tabs = WORKBOOKS[view]
     tab_id = tabs[experiment]
     cli = shutil.which("lark-cli") or str(Path.home() / ".local/bin/lark-cli")
-    filename = f"{experiment}_{view}.csv"
+    suffix = "rubric" if view == "step_rubric" else view
+    filename = f"{experiment}_{suffix}.csv"
     command = [
         cli, "sheets", "+workbook-export", "--as", "user",
         "--url", f"https://my.feishu.cn/wiki/{wiki}", "--sheet-id", tab_id,
@@ -213,27 +295,47 @@ def download_live_csv(view, experiment, directory):
     width = max(i for i, cell in enumerate(rows[0], 1) if cell)
     if any(any(row[width:]) for row in rows):
         raise ValueError(f"存在没有表头的数据列：{filename}")
-    with path.open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.writer(stream)
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
         for row in rows:
             writer.writerow(row[:width] + [""] * max(0, width - len(row)))
     return path
 
 
+def stage_experiment(experiment, views, directory):
+    """Build a checked snapshot for both online evaluation and local export."""
+    graph_path = GRAPH_DIR / f"{experiment}_graph.json"
+    graph = json.loads(graph_path.read_text(encoding="utf-8"))
+    staged = {graph_path: directory / graph_path.name}
+    for view in views:
+        source = download_live_csv(view, experiment, directory)
+        with source.open(encoding="utf-8-sig", newline="") as stream:
+            apply_references(graph, view, csv.DictReader(stream))
+        if view == "step_rubric":
+            subject = "physics" if experiment.startswith("phy_") else "chemistry"
+            staged[GRAPH_DIR.parent / "rubrics" / subject / source.name] = source
+    staged[graph_path].write_text(json.dumps(graph, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    rendered = render_views(staged[graph_path])
+    for view in views:
+        output = directory / f"{experiment}_{view}.csv"
+        write_view(output, *rendered[view])
+        staged[GRAPH_DIR / output.name] = output
+    return staged
+
+
 def sync_feishu(views):
-    """Download each live tab, then publish the CSVs after all exports succeed."""
+    """Publish only after all experiments pass validation."""
     with tempfile.TemporaryDirectory(dir=GRAPH_DIR) as temp:
-        staged = []
-        for view in views:
-            for experiment in WORKBOOKS[view][1]:
-                staged.append(download_live_csv(view, experiment, Path(temp)))
-        for path in staged:
-            path.replace(GRAPH_DIR / path.name)
-            print(path.name)
+        staged = {}
+        for experiment in WORKBOOKS["step_rubric"][1]:
+            staged.update(stage_experiment(experiment, views, Path(temp)))
+        for target, source in staged.items():
+            source.replace(target)
+            print(target.name)
 
 
 def main():
-    parser = argparse.ArgumentParser(description="从飞书刷新四个实验的 CSV，或从本地 JSON 导出。")
+    parser = argparse.ArgumentParser(description="从飞书刷新四个实验的量规、任务图和 CSV，或从本地 JSON 导出。")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--view", choices=WORKBOOKS, help="只刷新指定的飞书表")
     mode.add_argument("--from-json", action="store_true", help="显式使用本地 JSON 重新生成 CSV")

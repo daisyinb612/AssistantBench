@@ -46,6 +46,11 @@
       "api_key_env": "SAIL_API_KEY",
       "api_key_header": "X-Api-Key"
     },
+    "gpt-6.3-astra": {
+      "model_name": "gpt-6.3-astra",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY"
+    },
     "gpt-6.2-sol-openai": {
       "model_name": "gpt-6.2-sol",
       "base_url": "https://api.openai.com/v1",

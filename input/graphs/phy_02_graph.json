@@ -19,7 +19,7 @@
   ],
   "nodes": [
     {
-      "id": "S01",
+      "id": "N1",
       "name": "确认起始状态，取用器材",
       "description": "视频起始时主回路已部分连接；取用电压表和导线。",
       "action_ids": [
@@ -28,17 +28,17 @@
       ]
     },
     {
-      "id": "S02",
+      "id": "N2",
       "name": "接入电压表",
       "description": "把电压表并联在待测导体两端，核对极性和 0～3 V 量程。",
       "action_ids": [
         "A3",
-        "A5.1",
-        "A5.2"
+        "A5",
+        "A6"
       ]
     },
     {
-      "id": "S03",
+      "id": "N3",
       "name": "闭合开关",
       "description": "电压表接线核对完成后通电。",
       "action_ids": [
@@ -46,102 +46,102 @@
       ]
     },
     {
-      "id": "S04",
+      "id": "N4",
       "name": "观察电压表",
       "description": "检查正向偏转，核对示数是否超过 1.5 V 且不超过 3 V。",
       "action_ids": [
-        "A5.3"
+        "A7"
       ]
     },
     {
-      "id": "S05",
+      "id": "N5",
       "name": "观察电流表",
       "description": "检查通电后指针是否沿正刻度方向偏转。",
       "action_ids": [
-        "A5.4"
+        "A8"
       ]
     },
     {
-      "id": "S06",
+      "id": "N6",
       "name": "读取并记录第一组数据",
       "description": "读取电压和电流，填写第一组数据与单位。",
       "action_ids": [
-        "A6.1",
-        "A6.2",
-        "A7.1",
-        "A7.2",
-        "A7.3"
-      ]
-    },
-    {
-      "id": "S07",
-      "name": "调节滑动变阻器",
-      "description": "移动滑片，保持定值电阻与其余接线不变，确认电压已改变。",
-      "action_ids": [
-        "A8.1",
-        "A8.2",
-        "A8.3"
-      ]
-    },
-    {
-      "id": "S08",
-      "name": "读取并记录第二组数据",
-      "description": "在新滑片位置复测电压和电流，填写第二组数据与单位。",
-      "action_ids": [
-        "A9.1",
-        "A9.2",
-        "A10.1",
-        "A10.2",
-        "A10.3"
-      ]
-    },
-    {
-      "id": "S09",
-      "name": "断电、拆表与归位",
-      "description": "第二组记录完成后断开开关，解除两端接线，再将电压表放回指定位置。",
-      "action_ids": [
+        "A9",
+        "A10",
         "A11",
         "A12",
         "A13"
+      ]
+    },
+    {
+      "id": "N7",
+      "name": "调节滑动变阻器",
+      "description": "移动滑片，保持定值电阻与其余接线不变，确认电压已改变。",
+      "action_ids": [
+        "A14",
+        "A15",
+        "A16"
+      ]
+    },
+    {
+      "id": "N8",
+      "name": "读取并记录第二组数据",
+      "description": "在新滑片位置复测电压和电流，填写第二组数据与单位。",
+      "action_ids": [
+        "A17",
+        "A18",
+        "A19",
+        "A20",
+        "A21"
+      ]
+    },
+    {
+      "id": "N9",
+      "name": "断电、拆表与归位",
+      "description": "第二组记录完成后断开开关，解除两端接线，再将电压表放回指定位置。",
+      "action_ids": [
+        "A22",
+        "A23",
+        "A24"
       ]
     }
   ],
   "edges": [
     {
-      "source": "S01",
-      "target": "S02"
+      "source": "N1",
+      "target": "N2"
     },
     {
-      "source": "S02",
-      "target": "S03"
+      "source": "N2",
+      "target": "N3"
     },
     {
-      "source": "S03",
-      "target": "S04"
+      "source": "N3",
+      "target": "N4"
     },
     {
-      "source": "S03",
-      "target": "S05"
+      "source": "N3",
+      "target": "N5"
     },
     {
-      "source": "S04",
-      "target": "S06"
+      "source": "N4",
+      "target": "N6"
     },
     {
-      "source": "S05",
-      "target": "S06"
+      "source": "N5",
+      "target": "N6"
     },
     {
-      "source": "S06",
-      "target": "S07"
+      "source": "N6",
+      "target": "N7"
     },
     {
-      "source": "S07",
-      "target": "S08"
+      "source": "N7",
+      "target": "N8"
     },
     {
-      "source": "S08",
-      "target": "S09"
+      "source": "N8",
+      "target": "N9"
     }
   ],
   "global_constraints": [],
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "id": "A5.1",
+      "id": "A5",
       "name": "核对电压表正负接线柱",
       "phase_id": "P1",
       "error_type_ids": [
@@ -189,7 +189,7 @@
       ]
     },
     {
-      "id": "A5.2",
+      "id": "A6",
       "name": "核对电压表接入 0～3 V 量程",
       "phase_id": "P1",
       "error_type_ids": [
@@ -199,7 +199,7 @@
       "annotation_note": "本实验要求电压表接入 0～3 V 量程，按实际接线柱判定。"
     },
     {
-      "id": "A5.3",
+      "id": "A7",
       "name": "观察电压表的偏转方向和幅度",
       "phase_id": "P1",
       "error_type_ids": [
@@ -212,7 +212,7 @@
       "annotation_note": "本步骤要求电压表示数大于 1.5 V 且不超过 3 V。"
     },
     {
-      "id": "A5.4",
+      "id": "A8",
       "name": "观察电流表通电后的指针",
       "phase_id": "P1",
       "error_type_ids": [
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "id": "A6.1",
+      "id": "A9",
       "name": "读取第一组电压示数",
       "phase_id": "P2",
       "error_type_ids": [
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "id": "A6.2",
+      "id": "A10",
       "name": "读取第一组电流示数",
       "phase_id": "P2",
       "error_type_ids": [
@@ -242,7 +242,7 @@
       ]
     },
     {
-      "id": "A7.1",
+      "id": "A11",
       "name": "在记录纸填写第一组电压值与单位",
       "phase_id": "P2",
       "error_type_ids": [
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "id": "A7.2",
+      "id": "A12",
       "name": "在记录纸填写第一组电流值与单位",
       "phase_id": "P2",
       "error_type_ids": [
@@ -262,7 +262,7 @@
       ]
     },
     {
-      "id": "A7.3",
+      "id": "A13",
       "name": "完成第一组记录，保留现场记录过程",
       "phase_id": "P2",
       "error_type_ids": [
@@ -272,7 +272,7 @@
       ]
     },
     {
-      "id": "A8.1",
+      "id": "A14",
       "name": "移动滑动变阻器滑片",
       "phase_id": "P2",
       "error_type_ids": [
@@ -281,7 +281,7 @@
       ]
     },
     {
-      "id": "A8.2",
+      "id": "A15",
       "name": "调节时保持定值电阻和其余接线不变",
       "phase_id": "P2",
       "error_type_ids": [
@@ -292,7 +292,7 @@
       "annotation_note": "比较两轮接线，确认使用同一定值电阻，仅通过滑片位置改变待测电压。"
     },
     {
-      "id": "A8.3",
+      "id": "A16",
       "name": "确认调节使待测电压发生可辨认变化",
       "phase_id": "P2",
       "error_type_ids": [
@@ -303,56 +303,56 @@
       ]
     },
     {
-      "id": "A9.1",
+      "id": "A17",
       "name": "读取第二组电压示数",
       "phase_id": "P2",
       "error_type_ids": [
-        "errotype_18",
-        "errotype_19",
-        "errotype_20"
+        "errotype_50",
+        "errotype_51",
+        "errotype_52"
       ]
     },
     {
-      "id": "A9.2",
+      "id": "A18",
       "name": "读取第二组电流示数",
       "phase_id": "P2",
       "error_type_ids": [
-        "errotype_21",
-        "errotype_22",
-        "errotype_23"
+        "errotype_53",
+        "errotype_54",
+        "errotype_55"
       ]
     },
     {
-      "id": "A10.1",
+      "id": "A19",
       "name": "在记录纸填写第二组电压值与单位",
       "phase_id": "P2",
       "error_type_ids": [
-        "errotype_24",
-        "errotype_25",
-        "errotype_26"
+        "errotype_56",
+        "errotype_57",
+        "errotype_58"
       ]
     },
     {
-      "id": "A10.2",
+      "id": "A20",
       "name": "在记录纸填写第二组电流值与单位",
       "phase_id": "P2",
       "error_type_ids": [
-        "errotype_27",
-        "errotype_28",
-        "errotype_29"
+        "errotype_59",
+        "errotype_60",
+        "errotype_61"
       ]
     },
     {
-      "id": "A10.3",
+      "id": "A21",
       "name": "完成第二组记录，保留现场记录过程",
       "phase_id": "P2",
       "error_type_ids": [
-        "errotype_30",
-        "errotype_32"
+        "errotype_62",
+        "errotype_63"
       ]
     },
     {
-      "id": "A11",
+      "id": "A22",
       "name": "第二组记录完成后、拆线前断开开关",
       "phase_id": "P3",
       "error_type_ids": [
@@ -361,17 +361,17 @@
       ]
     },
     {
-      "id": "A12",
+      "id": "A23",
       "name": "断电后解除电压表两端接线",
       "phase_id": "P3",
       "error_type_ids": [
-        "errotype_42",
+        "errotype_64",
         "errotype_44",
         "errotype_45"
       ]
     },
     {
-      "id": "A13",
+      "id": "A24",
       "name": "将拆下的电压表放回指定器材区",
       "phase_id": "P3",
       "error_type_ids": [
@@ -385,283 +385,304 @@
   "error_types": [
     {
       "id": "errotype_1",
-      "display_code": "E01",
       "label": "电压表串入主回路",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_2",
-      "display_code": "E02",
       "label": "电压表跨接其他元件",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_3",
-      "display_code": "E03",
       "label": "电压表只接了一端",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_4",
-      "display_code": "E04",
       "label": "录像：接入电压表的步骤缺失"
     },
     {
       "id": "errotype_5",
-      "display_code": "E05",
       "label": "漏闭开关",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_6",
-      "display_code": "E06",
       "label": "录像：开关位置被遮挡，无法判断开合状态"
     },
     {
       "id": "errotype_7",
-      "display_code": "E07",
       "label": "电压表正负接线柱接反",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_8",
-      "display_code": "E08",
       "label": "接入的电压表量程不是 0～3 V",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_9",
-      "display_code": "E09",
       "label": "录像：电压表接线柱不可见，无法判定量程"
     },
     {
       "id": "errotype_10",
-      "display_code": "E10",
       "label": "电压表指针未偏转",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_11",
-      "display_code": "E11",
       "label": "电压表指针反向偏转",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_12",
-      "display_code": "E12",
       "label": "电压表正向偏转但示数未超过 1.5 V",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_13",
-      "display_code": "E13",
       "label": "电压表示数超过 3 V",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_14",
-      "display_code": "E14",
       "label": "录像：电压表指针位置不可见"
     },
     {
       "id": "errotype_15",
-      "display_code": "E15",
       "label": "电流表指针未偏转",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_16",
-      "display_code": "E16",
       "label": "电流表指针反向偏转",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_17",
-      "display_code": "E17",
       "label": "录像：电流表指针位置不可见"
     },
     {
       "id": "errotype_18",
-      "display_code": "E18",
-      "label": "电压读数与所接量程的表盘示数不符",
+      "label": "第一次测量，电压读数与所接量程的表盘示数不符",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_19",
-      "display_code": "E19",
-      "label": "录像：电压表表盘未入镜"
+      "label": "第一次测量，录像：电压表表盘未入镜"
     },
     {
       "id": "errotype_20",
-      "display_code": "E20",
-      "label": "录像：电压表刻度模糊，无法复核读数"
+      "label": "第一次测量，录像：电压表刻度模糊，无法复核读数"
     },
     {
       "id": "errotype_21",
-      "display_code": "E21",
-      "label": "电流读数与所接量程的表盘示数不符",
+      "label": "第一次测量，电流读数与所接量程的表盘示数不符",
       "source_label": "标注备注"
     },
     {
       "id": "errotype_22",
-      "display_code": "E22",
-      "label": "录像：电流表表盘未入镜"
+      "label": "第一次测量，录像：电流表表盘未入镜"
     },
     {
       "id": "errotype_23",
-      "display_code": "E23",
-      "label": "录像：电流表刻度模糊，无法复核读数"
+      "label": "第一次测量，录像：电流表刻度模糊，无法复核读数"
     },
     {
       "id": "errotype_24",
-      "display_code": "E24",
-      "label": "仅漏记电压值（已有电流记录）",
+      "label": "第一次测量，仅漏记电压值（已有电流记录）",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_25",
-      "display_code": "E25",
-      "label": "记录的电压值与已读示数不一致",
+      "label": "第一次测量，记录的电压值与已读示数不一致",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_26",
-      "display_code": "E26",
-      "label": "电压值缺少单位 V",
+      "label": "第一次测量，电压值缺少单位 V",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_27",
-      "display_code": "E27",
-      "label": "仅漏记电流值（已有电压记录）",
+      "label": "第一次测量，仅漏记电流值（已有电压记录）",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_28",
-      "display_code": "E28",
-      "label": "记录的电流值与已读示数不一致",
+      "label": "第一次测量，记录的电流值与已读示数不一致",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_29",
-      "display_code": "E29",
-      "label": "电流值缺少单位 A",
+      "label": "第一次测量，电流值缺少单位 A",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_30",
-      "display_code": "E30",
-      "label": "整组电压和电流均未记录",
+      "label": "第一次测量，整组电压和电流均未记录",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_31",
-      "display_code": "E31",
-      "label": "记录纸预先填有该组数据，无法验证现场记录",
+      "label": "第一次测量，记录纸预先填有该组数据，无法验证现场记录",
       "source_label": "记录条件"
     },
     {
       "id": "errotype_32",
-      "display_code": "E32",
-      "label": "录像：记录过程未拍到"
+      "label": "第一次测量，录像：记录过程未拍到"
     },
     {
       "id": "errotype_33",
-      "display_code": "E33",
       "label": "未移动滑片",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_34",
-      "display_code": "E34",
       "label": "用改变电池节数代替移动滑片",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_35",
-      "display_code": "E35",
       "label": "调节时换用了另一只定值电阻",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_36",
-      "display_code": "E36",
       "label": "调节滑片时导线脱落",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_37",
-      "display_code": "E37",
       "label": "额外更换电池时未先断开开关",
       "source_label": "标注备注"
     },
     {
       "id": "errotype_38",
-      "display_code": "E38",
       "label": "移动滑片后待测电压无可辨认变化",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_39",
-      "display_code": "E39",
       "label": "调节后电压表超量程",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_40",
-      "display_code": "E40",
       "label": "调节后电流表超量程",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_41",
-      "display_code": "E41",
       "label": "录像：视角遮挡滑片位置，无法判断是否移动"
     },
     {
       "id": "errotype_42",
-      "display_code": "E42",
-      "label": "拆线前未断开开关",
+      "label": "收尾断电时，拆线前未断开开关",
       "source_label": "标注备注"
     },
     {
       "id": "errotype_43",
-      "display_code": "E43",
       "label": "录像：断开开关的步骤缺失"
     },
     {
       "id": "errotype_44",
-      "display_code": "E44",
       "label": "电压表只拆除一端导线",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_45",
-      "display_code": "E45",
       "label": "录像：拆除电压表的步骤缺失"
     },
     {
       "id": "errotype_46",
-      "display_code": "E46",
       "label": "电压表留在操作区未归位",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_47",
-      "display_code": "E47",
       "label": "电压表放错位置",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_48",
-      "display_code": "E48",
       "label": "电压表放置后掉落",
       "source_label": "量规细化"
     },
     {
       "id": "errotype_49",
-      "display_code": "E49",
       "label": "录像：电压表归位的步骤缺失"
+    },
+    {
+      "id": "errotype_50",
+      "label": "第二次测量，电压读数与所接量程的表盘示数不符",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_51",
+      "label": "第二次测量，录像：电压表表盘未入镜"
+    },
+    {
+      "id": "errotype_52",
+      "label": "第二次测量，录像：电压表刻度模糊，无法复核读数"
+    },
+    {
+      "id": "errotype_53",
+      "label": "第二次测量，电流读数与所接量程的表盘示数不符",
+      "source_label": "标注备注"
+    },
+    {
+      "id": "errotype_54",
+      "label": "第二次测量，录像：电流表表盘未入镜"
+    },
+    {
+      "id": "errotype_55",
+      "label": "第二次测量，录像：电流表刻度模糊，无法复核读数"
+    },
+    {
+      "id": "errotype_56",
+      "label": "第二次测量，仅漏记电压值（已有电流记录）",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_57",
+      "label": "第二次测量，记录的电压值与已读示数不一致",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_58",
+      "label": "第二次测量，电压值缺少单位 V",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_59",
+      "label": "第二次测量，仅漏记电流值（已有电压记录）",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_60",
+      "label": "第二次测量，记录的电流值与已读示数不一致",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_61",
+      "label": "第二次测量，电流值缺少单位 A",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_62",
+      "label": "第二次测量，整组电压和电流均未记录",
+      "source_label": "量规细化"
+    },
+    {
+      "id": "errotype_63",
+      "label": "第二次测量，录像：记录过程未拍到"
+    },
+    {
+      "id": "errotype_64",
+      "label": "开始拆线时，开关仍闭合",
+      "source_label": "标注备注"
     }
   ],
   "notes": [],
@@ -672,10 +693,10 @@
       "definition": "本实验在两轮测量中保持同一只电阻，观察其电流与电压的关系。",
       "observation": "比较调节前后电阻及两端接线。",
       "step_ids": [
-        "S02",
-        "S06",
-        "S07",
-        "S08"
+        "N2",
+        "N6",
+        "N7",
+        "N8"
       ]
     },
     {
@@ -684,12 +705,12 @@
       "definition": "显示待测导体两端的电压，单位为伏特（V）。",
       "observation": "找表盘上的 V，再追踪它的两条表线。",
       "step_ids": [
-        "S01",
-        "S02",
-        "S04",
-        "S06",
-        "S08",
-        "S09"
+        "N1",
+        "N2",
+        "N4",
+        "N6",
+        "N8",
+        "N9"
       ]
     },
     {
@@ -698,9 +719,9 @@
       "definition": "显示流过主回路的电流，单位为安培（A）。",
       "observation": "找表盘上的 A，通电后观察指针方向和位置。",
       "step_ids": [
-        "S05",
-        "S06",
-        "S08"
+        "N5",
+        "N6",
+        "N8"
       ]
     },
     {
@@ -709,7 +730,7 @@
       "definition": "通过改变接入回路的电阻来调节电流和定值电阻两端的电压。",
       "observation": "找到带滑片的元件，把滑片位置变化与电压表的示数变化对照。",
       "step_ids": [
-        "S07"
+        "N7"
       ]
     },
     {
@@ -718,7 +739,7 @@
       "definition": "滑动变阻器上能沿电阻丝移动的接触部件。",
       "observation": "比较滑片相对固定支架的位置，排除整只器材被移动的情形。",
       "step_ids": [
-        "S07"
+        "N7"
       ]
     },
     {
@@ -727,8 +748,8 @@
       "definition": "控制电路通断的元件。",
       "observation": "观察接好电压表后开关闭合、拆表前开关断开。",
       "step_ids": [
-        "S03",
-        "S09"
+        "N3",
+        "N9"
       ]
     },
     {
@@ -737,7 +758,7 @@
       "definition": "把电压表两端分别接到同一待测导体的两个端点。",
       "observation": "从两只接线柱分别沿导线追到导体两端。",
       "step_ids": [
-        "S02"
+        "N2"
       ]
     },
     {
@@ -746,7 +767,7 @@
       "definition": "通过接线选择指针电表测量范围的端子。",
       "observation": "核对电压表的公共端和 3 V 端，并核对极性。",
       "step_ids": [
-        "S02"
+        "N2"
       ]
     },
     {
@@ -755,8 +776,8 @@
       "definition": "量程是所选接线端对应的测量范围，示数是指针在该量程刻度上指示的电压值。",
       "observation": "接线端标记用于判断量程，指针位置用于判断示数，分别读取。",
       "step_ids": [
-        "S02",
-        "S04"
+        "N2",
+        "N4"
       ]
     },
     {
@@ -765,8 +786,8 @@
       "definition": "指针从零位向正刻度一侧移动。",
       "observation": "分别观察两只电表通电后的指针。",
       "step_ids": [
-        "S04",
-        "S05"
+        "N4",
+        "N5"
       ]
     },
     {
@@ -775,9 +796,9 @@
       "definition": "研究两个量的关系时，保持其他相关条件相同。本实验保持定值电阻不变。",
       "observation": "对照两轮的电阻、导线和滑片位置，再看待测电压有无变化。",
       "step_ids": [
-        "S06",
-        "S07",
-        "S08"
+        "N6",
+        "N7",
+        "N8"
       ]
     },
     {
@@ -786,8 +807,8 @@
       "definition": "将同一滑片位置下的电压、电流作为一组记录。",
       "observation": "每一组对照两只表的读数和记录纸上的 V、A 及数值。",
       "step_ids": [
-        "S06",
-        "S08"
+        "N6",
+        "N8"
       ]
     }
   ],

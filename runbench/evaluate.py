@@ -1,28 +1,23 @@
 """Evaluate evidence against the experiment's current Feishu references."""
 
 import argparse
-import csv
-import io
 import json
 import tempfile
 from pathlib import Path
 from urllib.request import Request, urlopen
 
-from .export_graph_views import WORKBOOKS, download_live_csv
+from .export_graph_views import WORKBOOKS, stage_experiment
 from .model_config import load_model
 
 
 def evaluation_messages(experiment, evidence):
-    """Read 02, 03 and 04 for this call. Only reference content goes to the model."""
+    """Build references with the same Feishu numbering as the offline export."""
     references = []
     with tempfile.TemporaryDirectory() as temp:
+        stage_experiment(experiment, WORKBOOKS, Path(temp))
         for view in WORKBOOKS:
-            path = download_live_csv(view, experiment, Path(temp))
+            path = Path(temp) / f"{experiment}_{view}.csv"
             content = path.read_text(encoding="utf-8-sig")
-            rows = csv.reader(io.StringIO(content))
-            next(rows)  # The exporter has already checked the header.
-            if not any(any(row) for row in rows):
-                raise ValueError(f"{experiment}/{view} 缺少评测数据")
             references.append(f"{view}\n{content}")
     return [
         {"role": "system", "content": (
@@ -56,7 +51,7 @@ def evaluate(experiment, model, evidence):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="读取本实验的飞书 02、03、04 并调用评测模型")
+    parser = argparse.ArgumentParser(description="读取飞书前置表、主量规和术语表并调用评测模型")
     parser.add_argument("--experiment", required=True, choices=WORKBOOKS["step_rubric"][1])
     parser.add_argument("--model", required=True, help="vlm_model 中的模型别名")
     parser.add_argument("--evidence", type=Path, required=True,

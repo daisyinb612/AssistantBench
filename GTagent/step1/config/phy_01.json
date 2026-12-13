@@ -1,0 +1,32 @@
+{
+  "experiment_id": "phy_01",
+  "media_dir": "input/raw_videos/physics/phy_01_raw_videolist",
+  "inputs": {
+    "graph": {
+      "file": "input/graphs/phy_01_graph.json",
+      "url": "https://my.feishu.cn/wiki/TQi9wxC8eif2w7k7ZFpcTmkJnif"
+    },
+    "prerequisites": {
+      "file": "input/graphs/phy_01_prerequisites.csv",
+      "url": "https://my.feishu.cn/wiki/WXgjwknrliaFuEkPV5hc46Kzn8g?sheet=4a1afd"
+    },
+    "step_rubric": {
+      "file": "input/graphs/phy_01_step_rubric.csv",
+      "url": "https://my.feishu.cn/wiki/LhKQwgA98iXJxtkhjIFcFLisnne?sheet=906023"
+    },
+    "glossary": {
+      "file": "input/graphs/phy_01_glossary.csv",
+      "url": "https://my.feishu.cn/wiki/MqgAwmNhIi3N3oktqYvc5fVVnKd?sheet=464db8"
+    }
+  },
+  "output": {
+    "workbook": "phy_01_nodetimeline",
+    "fields_doc": "https://my.feishu.cn/wiki/XJdAw61zxiPNYqkvYKackzUbnTb",
+    "videos": {
+      "phy_01_001": {
+        "start_hhmmss": "123526",
+        "url": "https://my.feishu.cn/wiki/BRVHw0ebviD8Mukz0Mpchoi6n7f?sheet=381105"
+      }
+    }
+  }
+}

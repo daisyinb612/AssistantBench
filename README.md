@@ -19,9 +19,9 @@ AssistantBench 评测实时模型能否从第一视角实验画面和同步原�
 
 ## 实验表格与本地 CSV
 
-点击表名可查看飞书当前版本。四个实验按标签页分开存放。[02 拓扑前置表](https://my.feishu.cn/wiki/WXgjwknrliaFuEkPV5hc46Kzn8g) · [03 分步评分细则](https://my.feishu.cn/wiki/LhKQwgA98iXJxtkhjIFcFLisnne) · [04 专有名词表](https://my.feishu.cn/wiki/MqgAwmNhIi3N3oktqYvc5fVVnKd)
+四个实验的步骤、动作和错误编号以飞书 [rawrubric 主量规](https://my.feishu.cn/wiki/TEgOwhro6isqBJkD74CcUwZonjb) 各实验标签页为准。[02 拓扑前置表](https://my.feishu.cn/wiki/WXgjwknrliaFuEkPV5hc46Kzn8g) 和 [04 专有名词表](https://my.feishu.cn/wiki/MqgAwmNhIi3N3oktqYvc5fVVnKd) 提供依赖关系和观察方法，读取时统一为主量规的 `N` 编号。03 分步评分细则由主量规和任务图生成，不再读取旧版 03 表。
 
-同一实验内，03 的 `step_id` 对应 02 的步骤。全程要求用 `record_type` 标识，`step_id` 留空。
+同一实验内，每个 `errotype_id` 只对应一个检查项。例如测电阻第一组漏记电压是 `N7 / A14 / errotype_29`，第二组是 `N9 / A22 / errotype_53`。03 的 `step_id` 与主量规的节点编号一致。粗盐溶解的 `N9 / A16` 保留 `record_type=全程要求`，不作为有先后顺序的步骤加入 02。
 
 ### 运行模型评测
 
@@ -31,23 +31,24 @@ AssistantBench 评测实时模型能否从第一视角实验画面和同步原�
 python3 -m runbench.evaluate --experiment phy_01 --model gpt-6.2-sol-openai --evidence /path/to/observations.txt
 ```
 
-每次调用都会读取该实验在 02、03、04 中的当前标签页，并将表格内容和素材一起交给模型。任一张表读取失败会在调用模型前报错。素材可以是 UTF-8 观察文本，也可以是保存为 `.json` 的 Chat Completions 多模态内容数组，例如按时间排列的文字和 `image_url` 帧。评测结果输出到标准输出。
+每次调用都会读取该实验的飞书前置表、主量规和术语表，在临时目录生成与本地导出相同的三张参考表，并将表格内容和素材一起交给模型。读取或校验失败会在调用模型前报错。素材可以是 UTF-8 观察文本，也可以是保存为 `.json` 的 Chat Completions 多模态内容数组，例如按时间排列的文字和 `image_url` 帧。评测结果输出到标准输出。
 
 ### 单独导出 CSV
 
-需要本地副本时，以下命令将四个实验的评分 CSV 刷新到 `input/graphs/`。
+飞书修改后，在项目根目录执行以下命令，刷新四个实验的 `input/rubrics/` 主量规、`input/graphs/` 任务图和分步评分细则：
 
 ```sh
 python3 runbench/export_graph_views.py --view step_rubric
 ```
 
-省略 `--view` 会刷新 02、03、04。离线复现 JSON 存档时，`--from-json` 会用本地存档重新生成 CSV。
+省略 `--view` 还会刷新拓扑与术语表。脚本只读飞书，所有实验校验通过后才替换本地文件。重复错误码、缺少已有检查项或节点与动作归属冲突会中止同步。`--from-json` 仅从本地任务图重建视图 CSV，不联网。
 
 ## 目录结构
 
 ```text
 AssistantBench/
 ├── input/          # 评测输入
+│   ├── graphs/     # 任务图、拓扑前置表、分步评分细则和术语表
 │   ├── rubrics/    # 按学科存放各实验的评分标准
 │   └── raw_videos/ # 按学科和实验存放原始视频
 ├── groundtruth/    # 按学科存放，每个实验一份空 CSV，不含标注
