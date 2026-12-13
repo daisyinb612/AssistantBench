@@ -1,5 +1,7 @@
 .env
 .env.*
 
+/test_runs/
+
 /input/raw_videos/*/*_raw_videolist/*
 !/input/raw_videos/*/*_raw_videolist/.gitkeep

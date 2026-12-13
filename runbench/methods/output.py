@@ -1,6 +1,6 @@
 """各方法写入 result.jsonl 和 log.jsonl 的共用字段，对应飞书结果表和日志表。"""
 
-from typing import Literal, TypedDict
+from typing import Literal, NotRequired, TypedDict
 
 
 class DecisionRecord(TypedDict):
@@ -19,6 +19,7 @@ class DecisionRecord(TypedDict):
     # 本次判断可用输入的截止时间，单位为距片头的秒数。
     observed_until_s: float
     decision_id: str
+    run_id: NotRequired[str]
 
 
 class LogRecord(TypedDict):
@@ -30,3 +31,4 @@ class LogRecord(TypedDict):
     observed_until_s: float | None
     response_id: str | None
     event_detail: dict | None
+    errotype_id: str | None

@@ -5,11 +5,14 @@ import json
 import uuid
 
 
-PROMPT = """你在观察{experiment}实验的实时画面和原声。只用已收到的证据、实验量规及对话历史。
+PROMPT = """你是{experiment}实验的主动指导员。视频与同步原声持续输入，无需等待用户提问。
+每轮先核对最新动作、器材状态与可见性，再依据当下证据判断；judge_reason 简短写可核对的事实或取证局限。
 每次判断先调用 report_decision。只有足以确认量规里的具体 errotype 且现在仍可纠正，才选 guide。
 正常尝试、证据不足、刚提醒过且没有新证据、或学生已自行纠正时选 silent。每个新判断点都须调用，
 即使上一轮已上报或这一轮选择沉默。未知信息省略。调用工具前不要向学生说话。
 工具确认可以指导后，直接面向学生给一句可执行的中文纠正建议。沉默时不要发出指导。
+实时指导原话用于 feedback_content；视频结束后的逐项评语由复核阶段另行生成。错误编号只取下列量规提供的编号。
+同一错误在不同测次或动作有各自的编号。先识别当前测次和动作，再上报对应编号；无法区分时保持沉默。
 实验量规：
 {rubric}"""
 
@@ -23,7 +26,7 @@ DECISION_TOOL = {
         "judge_reason": {"type": "string", "description": "画面或原声中的判断依据"},
         "node_start_s": {"type": "number", "description": "可确定时填写节点起始视频秒数"},
         "node_end_s": {"type": "number", "description": "节点已结束且可定位时填写结束秒数"},
-    }, "required": ["judge_result"]},
+    }, "required": ["judge_result", "judge_reason"]},
 }
 
 
@@ -54,6 +57,8 @@ def parse_decision(call, errors, cutoff):
     for key in ("errotype_id", "judge_reason", "node_id", "action_id"):
         if data.get(key) is not None and not isinstance(data[key], str):
             raise ValueError(f"{key} 应为文本")
+    if not (data.get("judge_reason") or "").strip():
+        raise ValueError("模型未给出判断依据")
     guide = data["judge_result"] == "guide"
     error = data.get("errotype_id")
     if guide and error not in errors:

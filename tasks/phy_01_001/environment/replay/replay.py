@@ -1,10 +1,10 @@
 """Replay the recording's video frames and original audio on one media clock."""
 
+import argparse
 import base64
 import heapq
 import json
 import subprocess
-import sys
 import tempfile
 import time
 from pathlib import Path
@@ -13,15 +13,18 @@ from websockets.exceptions import ConnectionClosed
 from websockets.sync.server import serve
 
 
-def prepare(video, directory):
+def prepare(video, directory, max_width=None):
     duration = float(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "csv=p=0", str(video),
     ], text=True).strip())
     # Round source timestamps up to a 2 fps tick so a frame never appears early.
+    video_filter = "fps=2:start_time=0:round=up"
+    if max_width is not None:
+        video_filter += f",scale='min(iw,{max_width})':-2"
     subprocess.run([
         "ffmpeg", "-nostdin", "-v", "error", "-i", str(video),
-        "-map", "0:v:0", "-vf", "fps=2:start_time=0:round=up",
+        "-map", "0:v:0", "-vf", video_filter,
         "-q:v", "3", "-threads:v", "1", "-start_number", "0", str(directory / "%06d.jpg"),
         "-map", "0:a:0", "-af", "aresample=16000:async=1:first_pts=0",
         "-ac", "1", "-c:a", "pcm_s16le", "-t", str(duration),
@@ -62,9 +65,15 @@ def replay(connection, directory, duration):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="按视频时间回放画面与实验原声")
+    parser.add_argument("video", type=Path)
+    parser.add_argument("--max-width", type=int, help="等比缩小超过此宽度的画面（像素）")
+    args = parser.parse_args()
+    if args.max_width is not None and args.max_width < 1:
+        parser.error("--max-width 必须为正整数")
     with tempfile.TemporaryDirectory() as temp:
         directory = Path(temp)
-        duration = prepare(Path(sys.argv[1]), directory)
+        duration = prepare(args.video, directory, args.max_width)
         with serve(lambda ws: replay(ws, directory, duration), "0.0.0.0", 8765,
                    compression=None) as server:
             server.serve_forever()

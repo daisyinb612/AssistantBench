@@ -58,7 +58,8 @@ AssistantBench/
 ├── third_party/    # GuideMe 和 ProAssist 外部实现的预留目录
 ├── result/         # 评测结果，按学科和实验代号归档
 ├── tasks/          # Harbor 评测任务
-└── runs/           # 运行轨迹和得分
+├── runs/           # Harbor 正式任务的运行轨迹和得分
+└── test_runs/      # 本地测试记录，按 test_ 运行编号隔离，Git 忽略
 ```
 
 每个实验的视频直接放入 `input/raw_videos/<学科>/<实验代号>_raw_videolist/`。例如，测电阻的视频放在 `input/raw_videos/physics/phy_01_raw_videolist/`，对应的结果目录为 `result/physics/phy_01/`。
@@ -87,7 +88,7 @@ config = load_model("vlm_model", "gpt-6.2-sol-openai")
 
 文本输入为实验名称和含 errotype 编号的量规。回放通过同一条 WebSocket 发送 2 fps JPEG 画面和同步原声。音频为 16 kHz、单声道、小端 PCM16，每 100 ms 一包，完整包为 3,200 字节。方法容器内的回放地址是 `ws://replay:8765`。[任务指令](tasks/phy_01_001/instruction.md)
 
-仓库已包含测电阻量规 `input/rubrics/physics/phy_01_rubric.csv`。运行时，Docker Compose 将它以只读方式挂载到方法容器的 `/app/input/rubric.csv`。
+四项实验各有独立的量规 CSV，`errotype_1` 等编号在各自实验内解释。测电阻有 62 项，电流与电压关系有 64 项，粗盐溶解有 41 项，二氧化碳制取有 50 项。不同测次、开瓶对象以及收尾断电与开始拆线的检查点使用各自的编号。测电阻任务将 `input/rubrics/physics/phy_01_rubric.csv` 只读挂载到方法容器的 `/app/input/rubric.csv`。[飞书量规](https://my.feishu.cn/wiki/TEgOwhro6isqBJkD74CcUwZonjb)
 
 ### 本地直接调用 Qwen 或 Seed
 
@@ -103,10 +104,10 @@ config = load_model("vlm_model", "gpt-6.2-sol-openai")
 ```bash
 python3 -m pip install -r runbench/requirements.txt
 export EBENCH_PHY01_VIDEO="$(realpath input/raw_videos/physics/phy_01_raw_videolist/20260421123527_*.mp4)"
-python3 tasks/phy_01_001/environment/replay/replay.py "$EBENCH_PHY01_VIDEO"
+python3 tasks/phy_01_001/environment/replay/replay.py "$EBENCH_PHY01_VIDEO" --max-width 1280
 ```
 
-第二个终端中选用对应命令。每次重跑时指定新输出目录。
+该录像的原图为 3840×2160。示例将其缩为 1280×720，以满足 Qwen 对单帧 Base64 大小的限制。回放仍按 2 fps 发送画面，并保留同步原声。第二个终端中选用对应命令。每次重跑时指定新输出目录。
 
 ```bash
 python3 -m runbench.api_direct --model qwen --experiment 测电阻 \
@@ -124,11 +125,34 @@ python3 -m runbench.api_direct --model seed --experiment 测电阻 \
 
 | 输出目录中的文件 | 内容 |
 | --- | --- |
-| `result.jsonl` | 每次判断一行，共 14 列，对应飞书 [qwen_result](https://my.feishu.cn/wiki/OWWzw813uiBbdikM8RXckxkanLb?sheet=8b54c9)。记录指导、沉默和失败，文字原话在 `feedback_content`。 |
-| `log.jsonl` | 每个运行事件一行，共 8 列，对应飞书 [qwen_log](https://my.feishu.cn/wiki/OWWzw813uiBbdikM8RXckxkanLb?sheet=5YDZ7O)。与结果表通过 `decision_id` 关联，反馈事件记录服务端的 `response_id`。 |
+| `result.jsonl` | 原始实时判断，每次一行。保存运行编号、判断编号、输入截止点，以及指导、沉默或失败。 |
+| `log.jsonl` | 每个运行事件一行，共 9 列。用 `decision_id` 串联同一次判断，已确认的错误编号写入 `errotype_id`，服务端回复编号写入 `response_id`。[test_qwen_log](https://my.feishu.cn/wiki/DiMLw5gBfieS79khnTTcrvZBnvc?sheet=H6Dcgq) |
 | `audio/<decision_id>.wav` | 模型原生返回的 24 kHz 单声道 PCM16 音频，客户端加上 WAV 文件头。`feedback_rawaudio` 保存相对路径。 |
 
-命令行在收齐文字与音频后展示文字、保存音频。`feedback_time` 记录文字在终端展示的视频秒数，`feedback_start_end_time` 两端取该时刻。测量扬声器播放起止需要在实际播放客户端记录。飞书表格用于对照字段，这些命令的运行产物写入本地输出目录。
+命令行在收齐文字与音频后展示文字、保存 WAV。`feedback_time` 记录终端显示文字的时刻。只有播放器实测到播放起止时才填写 `feedback_start_end_time`。
+
+### 运行单视频 proactive 测试并导出逐项复核
+
+用一个新的 `test_` 运行编号同时命名服务器目录、原始事件和两张测试表里的记录。在上文的视频回放就绪后执行以下命令，`EBENCH_PHY01_VIDEO` 指向回放使用的同一源视频。此例按本次测试设置，每积累 8 秒输入触发一次判断。
+
+```bash
+RUN_ID="test_qwen_phy_01_001_$(date -u +%Y%m%dT%H%M%SZ)"
+RUN_DIR="test_runs/$RUN_ID"
+mkdir -p test_runs
+mkdir "$RUN_DIR"
+cp input/rubrics/physics/phy_01_rubric.csv "$RUN_DIR/test_rubric.csv"
+python3 -m runbench.api_direct --model qwen --experiment 测电阻 \
+  --rubric "$RUN_DIR/test_rubric.csv" --run-id "$RUN_ID" --decision-interval-s 8 --output-dir "$RUN_DIR"
+python3 -m runbench.proactive_review --video "$EBENCH_PHY01_VIDEO" --video-id phy_01_001 \
+  --rubric "$RUN_DIR/test_rubric.csv" --run-id "$RUN_ID" --output-dir "$RUN_DIR"
+python3 -m runbench.export_errotype_result --rubric "$RUN_DIR/test_rubric.csv" \
+  --review "$RUN_DIR/test_review.jsonl" --decisions "$RUN_DIR/result.jsonl" \
+  --output "$RUN_DIR/test_errotype_result.csv"
+```
+
+实时阶段只接收实验画面与同步原声。复核阶段用独立会话逐段观察全片（每段最多 24 秒），再根据观察按量规编号给出结论、依据、评语和可定位的证据区间。证据区间的精度为观察片段。无法定位时该字段留空。
+
+结果 CSV 共 15 列，同一视频每个错误编号一行。H 表示该类错误是否实际收到提醒，J 保存现场提示原话。N 保存逐项复核评语，包括 H 为 0 的条目。O 保存支持复核结论的原片区间。`run_id + video_id + errotype_id` 关联结果和日志。上述命令的产物写入指定的服务器目录。[test_qwen_errotype_result](https://my.feishu.cn/wiki/DiMLw5gBfieS79khnTTcrvZBnvc?sheet=7fhzMP) · [字段说明](https://my.feishu.cn/wiki/LgenwoXGNioiepks6J0cEVGanie)
 
 ### 使用 Harbor 评分
 

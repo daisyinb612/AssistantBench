@@ -28,13 +28,15 @@ class Turn:
     reply_id: str | None = None
     feedback_reply_id: str | None = None
     question_id: str | None = None
+    awaiting_input_commit: bool = False
     awaiting_tool_done: bool = False
+    reported: bool = False
     pcm: bytearray = field(default_factory=bytearray)
     words: list[str] = field(default_factory=list)
 
 
 class Run:
-    def __init__(self, provider, video, result, log, errors, output):
+    def __init__(self, provider, video, result, log, errors, output, run_id=None):
         self.provider = provider
         self.video = video
         self.result = result
@@ -42,7 +44,7 @@ class Run:
         self.errors = errors
         self.output = output
         self.start = time.monotonic()
-        self.run_id = uuid.uuid4().hex
+        self.run_id = run_id or (output.name if output.name.startswith("test_") else uuid.uuid4().hex)
         self.turn: Turn | None = None
         self.cutoff = self.previous = 0.0
         self.frames = self.packets = 0
@@ -52,7 +54,8 @@ class Run:
                         decision_id=turn.record["decision_id"] if turn else None, event_type=kind,
                         elapsed_ms=round((time.monotonic() - self.start) * 1000),
                         observed_until_s=turn.record["observed_until_s"] if turn else cutoff,
-                        response_id=turn.reply_id if turn else None, event_detail=detail or None)
+                        response_id=turn.reply_id if turn else None, event_detail=detail or None,
+                        errotype_id=turn.record["errotype_id"] if turn else None)
         print(json.dumps(row, ensure_ascii=False), file=self.log, flush=True)
 
     def begin(self, trigger):
@@ -60,10 +63,11 @@ class Run:
                    audio_packets=self.packets)
         self.previous = self.cutoff
         self.frames = self.packets = 0
-        self.turn = Turn(DecisionRecord(video_id=self.video, errotype_id=None, node_id=None,
+        self.turn = Turn(DecisionRecord(video_id=self.video, run_id=self.run_id, errotype_id=None, node_id=None,
             node_start_end_time=None, action_id=None, judge_result="failed", judge_reason=None,
             feedback_0_1=None, feedback_time=None, feedback_content=None, feedback_start_end_time=None,
             feedback_rawaudio=None, observed_until_s=self.cutoff, decision_id=uuid.uuid4().hex))
+        self.turn.awaiting_input_commit = not self.provider.NATIVE_TURNS
         self.event("decision_start", turn=self.turn, trigger=trigger)
 
     def finish(self, failure=None):
@@ -85,8 +89,9 @@ class Run:
                 print(text, flush=True)
                 shown = time.monotonic() - self.start
                 row.update(judge_result="guide", feedback_content=text, feedback_time=shown,
-                           feedback_start_end_time=(shown, shown), feedback_rawaudio=str(path))
-                self.event("feedback_display", turn=turn, audio_path=str(path), audio_bytes=len(turn.pcm))
+                           feedback_rawaudio=str(path))
+                self.event("feedback_display", turn=turn, media_time_s=shown, feedback_content=text,
+                           audio_path=str(path), audio_bytes=len(turn.pcm))
         else:
             failure = failure or row["judge_reason"] or "模型未上报有效判断"
         if failure:
@@ -108,6 +113,11 @@ class Run:
         turn = self.turn
         if turn is None:
             return
+        if kind == "input_audio_buffer.committed" and turn.awaiting_input_commit:
+            turn.awaiting_input_commit = False
+            self.event("input_committed", turn=turn, item_id=event.get("item_id"))
+            await self.provider.request_decision(ws, turn.record["observed_until_s"])
+            return
         if turn.question_id and event.get("question_id", turn.question_id) != turn.question_id:
             return
         reply = event.get("response") or {}
@@ -116,20 +126,31 @@ class Run:
             calls = event.get("items", [event])
             for call in calls:
                 try:
-                    if turn.record["feedback_0_1"] is not None or len(calls) != 1:
+                    if turn.reported or len(calls) != 1:
                         raise ValueError("一次判断应上报一个决定")
                     turn.record.update(parse_decision(call, self.errors, turn.record["observed_until_s"]))
                     allowed = turn.record["feedback_0_1"] == 1
                 except (ValueError, KeyError, TypeError) as exc:
                     allowed = False
-                    turn.record.update(feedback_0_1=None, judge_reason=str(exc))
-                self.event("model_decision", turn=turn, feedback_0_1=turn.record["feedback_0_1"])
-                message = "已确认错误，请根据刚才的音视频直接给学生一句中文指导。" if allowed else "保持沉默。"
+                    turn.record.update(feedback_0_1=None, errotype_id=None, judge_reason=str(exc))
+                turn.reported = True
+                try:
+                    raw = json.loads(call.get("arguments", ""))
+                except (ValueError, TypeError):
+                    raw = None
+                raw = raw if isinstance(raw, dict) else {}
+                self.event("model_decision", turn=turn, feedback_0_1=turn.record["feedback_0_1"],
+                           requested_action=raw.get("judge_result"), reported_errotype_id=raw.get("errotype_id"),
+                           judge_reason=turn.record["judge_reason"],
+                           validation_status="rejected" if turn.record["feedback_0_1"] is None else "accepted")
+                message = "已确认错误，请根据刚才的音视频直接给学生一句中文指导。" if allowed else "本轮判断已记录。"
                 await self.provider.answer_call(ws, call["call_id"], message)
                 turn.awaiting_tool_done = allowed and self.provider.FOLLOWUP_RESPONSE
         elif kind == "response.canceled":
             self.finish("模型回复被打断")
         elif kind == "response.done":
+            if reply.get("usage"):
+                self.event("response_usage", turn=turn, usage=reply["usage"])
             if reply.get("status", "completed") != "completed":
                 self.finish("模型回复未完成：" + str(reply.get("status")))
             elif turn.awaiting_tool_done:
@@ -147,6 +168,8 @@ class Run:
                     raise ValueError("同一次指导收到多个 response_id 的文字或音频")
                 turn.feedback_reply_id = source
             if kind in ("response.audio.delta", "response.output_audio.delta"):
+                if not turn.pcm and event.get("delta"):
+                    self.event("first_audio_received", turn=turn, media_time_s=time.monotonic() - self.start)
                 turn.pcm.extend(base64.b64decode(event["delta"], validate=True))
             elif kind in ("response.audio_transcript.delta", "response.output_audio_transcript.delta",
                           "response.output_text.delta", "response.text.delta"):
@@ -235,10 +258,10 @@ async def evaluate(args):
         if item.get("type") != "start" or not item.get("video_id"):
             raise ValueError("回放缺少带 video_id 的 start 事件")
         with paths[0].open("x", encoding="utf-8") as result, paths[1].open("x", encoding="utf-8") as log:
-            run = Run(provider, item["video_id"], result, log, errors, args.output_dir)
+            run = Run(provider, item["video_id"], result, log, errors, args.output_dir, args.run_id)
             run.event("session_start", model=provider.MODEL, version=cfg["model_name"],
                       prompt_sha256=hashlib.sha256((instructions + json.dumps(DECISION_TOOL)).encode()).hexdigest(),
-                      experiment=args.experiment, fps=2, audio="16 kHz mono PCM16", audio_packet_ms=100,
+                      experiment=args.experiment, mode="proactive", fps=2, audio="16 kHz mono PCM16", audio_packet_ms=100,
                       replay_speed=1, decision_interval_s=args.decision_interval_s)
             try:
                 await drive(replay, ws, run, args.decision_interval_s)
@@ -257,6 +280,7 @@ if __name__ == "__main__":
     parser.add_argument("--rubric", required=True, type=Path, help="实验量规 CSV")
     parser.add_argument("--replay-url", default="ws://127.0.0.1:8765")
     parser.add_argument("--output-dir", type=Path, default=Path("/app/output"))
+    parser.add_argument("--run-id", help="同次评测共用的运行编号；测试运行使用 test_ 前缀")
     parser.add_argument("--decision-interval-s", type=float, default=2.0)
     args = parser.parse_args()
     if not math.isfinite(args.decision_interval_s) or args.decision_interval_s <= 0:
