@@ -12,6 +12,7 @@ class DecisionRecord(TypedDict):
     judge_result: Literal["guide", "silent", "failed"]
     judge_reason: str | None
     feedback_0_1: Literal[0, 1] | None
+    feedback_delivered: NotRequired[Literal[0, 1]]
     feedback_time: float | None
     feedback_content: str | None
     feedback_start_end_time: tuple[float, float | None] | None

@@ -1,0 +1,31 @@
+services:
+  main:
+    image: ${MAIN_IMAGE_NAME}
+    build:
+      context: ../../../../runbench
+      dockerfile: harbor_baseline/Dockerfile
+      target: verifier
+    environment:
+      VIDEO_ID: "chem_02_036"
+      EXPERIMENT: "二氧化碳制取"
+      DURATION_S: "240.0"
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ../../../../input/rubrics/chemistry/chem_02_rubric.csv
+        target: /app/input/rubric.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../input/input_time/chemistry/chem_02/chem_02_036.csv
+        target: /app/input/chem_02_036.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../.harbor-data/chem_02/chem_02_036/gt.csv
+        target: /reference/gt.csv
+        read_only: true
+        bind:
+          create_host_path: false

@@ -8,9 +8,9 @@ from pathlib import Path
 
 
 def resolve_video(root, config, video_id):
-    task = root / "tasks" / video_id / "task.toml"
+    task = root / "tasks" / config["experiment_id"] / video_id / "task.toml"
     metadata = tomllib.loads(task.read_text(encoding="utf-8"))["metadata"]
-    recording = metadata["source_recording"]
+    recording = config["output"]["videos"][video_id]["source_recording"]
     if (metadata["experiment_id"] != config["experiment_id"] or metadata["video_id"] != video_id
             or not re.fullmatch(r"[0-9]{14}", recording)):
         raise ValueError("视频任务元数据不匹配")

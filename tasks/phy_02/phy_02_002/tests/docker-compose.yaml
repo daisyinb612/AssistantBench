@@ -1,0 +1,31 @@
+services:
+  main:
+    image: ${MAIN_IMAGE_NAME}
+    build:
+      context: ../../../../runbench
+      dockerfile: harbor_baseline/Dockerfile
+      target: verifier
+    environment:
+      VIDEO_ID: "phy_02_002"
+      EXPERIMENT: "探究电流与电压的关系"
+      DURATION_S: "806.2"
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ../../../../input/rubrics/physics/phy_02_rubric.csv
+        target: /app/input/rubric.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../input/input_time/physics/phy_02/phy_02_002.csv
+        target: /app/input/phy_02_002.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../.harbor-data/phy_02/phy_02_002/gt.csv
+        target: /reference/gt.csv
+        read_only: true
+        bind:
+          create_host_path: false

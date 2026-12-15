@@ -75,7 +75,8 @@ def make_rows(rubric, review, decisions, *, log=None, run_id=None):
     runs = {r["run_id"] for r in sources if r.get("run_id")}
     if run_id:
         runs.add(run_id)
-    if not turns or len(videos) != 1 or len(runs) != 1:
+    drained = [row for row in events if row["event_type"] == "stream_complete"]
+    if (not turns and not drained) or len(videos) != 1 or len(runs) != 1:
         raise ValueError("请提供同一运行、同一视频的数据；旧数据缺少 run_id 时请指定 --run-id")
     video_id, run_id = videos.pop(), runs.pop()
 
@@ -84,8 +85,13 @@ def make_rows(rubric, review, decisions, *, log=None, run_id=None):
         raise ValueError("日志包含多次回放")
     decision_ids = [r["decision_id"] for r in turns]
     finished = [r["decision_id"] for r in events if r["event_type"] == "decision_end"]
-    complete = bool(ends and decision_ids == finished and len(set(decision_ids)) == len(turns)
-                    and turns[-1]["observed_until_s"] >= ends[0])
+    autonomous = any(row["event_type"] == "session_start" and
+                     (row.get("event_detail") or {}).get("trigger_mode") in ("native", "activity") for row in events)
+    if autonomous:
+        reached_end = len(drained) == 1 and drained[0]["event_detail"]["decisions"] == len(turns)
+    else:
+        reached_end = bool(turns and ends and turns[-1]["observed_until_s"] >= ends[0])
+    complete = bool(ends and reached_end and decision_ids == finished and len(set(decision_ids)) == len(turns))
     assessments = review_items(batches, ends[0] if ends else None)
     if not mapping or mapping.keys() != assessments.keys():
         raise ValueError("逐项复核编号须完整覆盖量规且无额外编号")

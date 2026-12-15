@@ -4,7 +4,8 @@ from contextlib import asynccontextmanager
 
 from websockets.asyncio.client import connect
 
-from .common import DECISION_TOOL, send, wait_event
+from .common import send, wait_event
+from .prompt import DECISION_TOOL
 
 
 MODEL = "doubao-seed-realtime-1.0"

@@ -5,3 +5,12 @@
 
 /input/raw_videos/*/*_raw_videolist/*
 !/input/raw_videos/*/*_raw_videolist/.gitkeep
+
+# Local-only Harbor inputs, trial logs and regraded predictions
+/.harbor-data/
+/runs/*
+!/runs/.gitkeep
+/result/*/*/regraded-*/
+/result/*/*/harbor-*/
+/.venv-harbor/
+__pycache__/

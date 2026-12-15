@@ -14,7 +14,7 @@ from pathlib import Path
 from runbench.api_direct import qwen
 from runbench.api_direct.common import receive, send, wait_event
 from runbench.model_config import load_model
-from tasks.phy_01_001.environment.replay.replay import prepare
+from runbench.harbor_baseline.replay.replay import prepare
 
 
 OBSERVE = """逐段观察实验录像。按发生顺序描述能看清或听清的具体动作、器材状态、表盘、记录和收尾。

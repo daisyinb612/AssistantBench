@@ -1,0 +1,12 @@
+*
+!api_direct/
+!api_direct/*.py
+!input_time.py
+!model_config.py
+!score_online.py
+!model_list_nokey.json
+!methods/output.py
+!harbor_baseline/verify.py
+!harbor_baseline/metric.py
+!harbor_baseline/test.sh
+**/__pycache__/

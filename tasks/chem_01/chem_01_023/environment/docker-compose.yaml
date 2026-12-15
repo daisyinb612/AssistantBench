@@ -1,0 +1,41 @@
+services:
+  main:
+    image: ${MAIN_IMAGE_NAME}
+    build:
+      context: ../../../../runbench
+      dockerfile: harbor_baseline/Dockerfile
+      target: baseline
+    environment:
+      VIDEO_ID: "chem_01_023"
+      EXPERIMENT: "粗盐溶解"
+    depends_on:
+      replay:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ../../../../input/rubrics/chemistry/chem_01_rubric.csv
+        target: /app/input/rubric.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../input/input_time/chemistry/chem_01/chem_01_023.csv
+        target: /app/input/chem_01_023.csv
+        read_only: true
+        bind:
+          create_host_path: false
+  replay:
+    build: ../../../../runbench/harbor_baseline/replay
+    command: ["python", "replay.py", "/source/video.mp4", "--video-id", "chem_01_023", "--max-width", "1280"]
+    volumes:
+      - type: bind
+        source: ../../../../.harbor-data/chem_01/chem_01_023/video.mp4
+        target: /source/video.mp4
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8765), timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 180

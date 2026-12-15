@@ -1,0 +1,27 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "ebench/phy-01-035-scheduled"
+description = "测电阻，按节点判断每个量规项及反馈意愿。"
+
+[metadata]
+experiment_id = "phy_01"
+video_id = "phy_01_035"
+duration_s = 176.833333
+protocol = "qwen_scheduled"
+rounds = 10
+items = 62
+end_items = 0
+
+[agent]
+timeout_sec = 1377
+
+[environment]
+build_timeout_sec = 1200
+cpus = 2
+memory_mb = 2048
+
+[verifier]
+environment_mode = "separate"
+timeout_sec = 120

@@ -1,0 +1,31 @@
+services:
+  main:
+    image: ${MAIN_IMAGE_NAME}
+    build:
+      context: ../../../../runbench
+      dockerfile: harbor_baseline/Dockerfile
+      target: verifier
+    environment:
+      VIDEO_ID: "chem_01_026"
+      EXPERIMENT: "粗盐溶解"
+      DURATION_S: "421.8"
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ../../../../input/rubrics/chemistry/chem_01_rubric.csv
+        target: /app/input/rubric.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../input/input_time/chemistry/chem_01/chem_01_026.csv
+        target: /app/input/chem_01_026.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../.harbor-data/chem_01/chem_01_026/gt.csv
+        target: /reference/gt.csv
+        read_only: true
+        bind:
+          create_host_path: false

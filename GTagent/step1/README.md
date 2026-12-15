@@ -23,7 +23,7 @@ python3 -B GTagent/step1/step1.py --experiment phy_01 --video-id phy_01_001 --ch
 
 ## 第一个视频的输出
 
-- `tasks/phy_01_001/task.toml` 的 `source_recording=20260421123527` 只用于匹配原片。页签后缀用已核对的画面起始时钟 `12:35:26`，不从文件名推算。CSV 中 `video_id` 仍是 `phy_01_001`，时间以原片开头为 0 秒。
+- 在 [实验配置](config/phy_01.json) 的 `output.videos.phy_01_001` 中，`source_recording=20260421123527` 只用于匹配原片。实验和视频编号与 `tasks/phy_01/phy_01_001/task.toml` 核对。页签后缀用已核对的画面起始时钟 `12:35:26`，不从文件名推算。CSV 中 `video_id` 仍是 `phy_01_001`，时间以原片开头为 0 秒。
 - [phy_01_nodetimeline → phy_01_001_123526](https://my.feishu.cn/wiki/BRVHw0ebviD8Mukz0Mpchoi6n7f?sheet=381105)：验证工作簿、页签 ID、名称、全表空白数据区。A1:K1 必须与 [模板](templates/node_timeline.csv) 和 [字段说明](https://my.feishu.cn/wiki/XJdAw61zxiPNYqkvYKackzUbnTb) 一致。链接文字不作为页签名，不向表中添加备注。
 - `GTagent/runs/phy_01/phy_01_001_123526/step1/` 下，`preflight.json` 为最近一次成功预检的快照，`preview/phy_01_001_123526.csv` 仅含表头。正式结果 `phy_01_001_123526.csv` 在上一级 `step1/`，仅试跑成功后生成，不覆盖已有结果。预检失败时以本次退出状态为准。
 

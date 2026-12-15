@@ -1,33 +1,20 @@
 """Wire events and model-reported judgments shared by both realtime APIs."""
 
 import asyncio
+import csv
+import io
 import json
+import re
 import uuid
 
+from .prompt import DECISION_TOOL
 
-PROMPT = """你是{experiment}实验的主动指导员。视频与同步原声持续输入，无需等待用户提问。
-每轮先核对最新动作、器材状态与可见性，再依据当下证据判断；judge_reason 简短写可核对的事实或取证局限。
-每次判断先调用 report_decision。只有足以确认量规里的具体 errotype 且现在仍可纠正，才选 guide。
-正常尝试、证据不足、刚提醒过且没有新证据、或学生已自行纠正时选 silent。每个新判断点都须调用，
-即使上一轮已上报或这一轮选择沉默。未知信息省略。调用工具前不要向学生说话。
-工具确认可以指导后，直接面向学生给一句可执行的中文纠正建议。沉默时不要发出指导。
-实时指导原话用于 feedback_content；视频结束后的逐项评语由复核阶段另行生成。错误编号只取下列量规提供的编号。
-同一错误在不同测次或动作有各自的编号。先识别当前测次和动作，再上报对应编号；无法区分时保持沉默。
-实验量规：
-{rubric}"""
 
-DECISION_TOOL = {
-    "type": "function", "name": "report_decision", "description": "登记本次实验判断并确认是否可以给指导",
-    "parameters": {"type": "object", "properties": {
-        "judge_result": {"type": "string", "enum": ["guide", "silent"]},
-        "errotype_id": {"type": "string", "description": "量规中的错误编号，例如 errotype_8"},
-        "node_id": {"type": "string", "description": "当前节点编号，例如 N3"},
-        "action_id": {"type": "string", "description": "当前动作编号，例如 A3"},
-        "judge_reason": {"type": "string", "description": "画面或原声中的判断依据"},
-        "node_start_s": {"type": "number", "description": "可确定时填写节点起始视频秒数"},
-        "node_end_s": {"type": "number", "description": "节点已结束且可定位时填写结束秒数"},
-    }, "required": ["judge_result", "judge_reason"]},
-}
+class RealtimeError(RuntimeError):
+    def __init__(self, error):
+        self.code = error.get("code") or error.get("status_code")
+        self.message = error.get("message")
+        super().__init__(f"Realtime API: {self.code} {self.message}")
 
 
 async def send(ws, kind, **fields):
@@ -37,8 +24,7 @@ async def send(ws, kind, **fields):
 async def receive(ws):
     event = json.loads(await ws.recv())
     if event["type"] == "error":
-        error = event.get("error") or event
-        raise RuntimeError(f"Realtime API: {error.get('code') or error.get('status_code')} {error.get('message')}")
+        raise RealtimeError(event.get("error") or event)
     return event
 
 
@@ -48,25 +34,55 @@ async def wait_event(ws, kind):
             pass
 
 
-def parse_decision(call, errors, cutoff):
-    if call["name"] != "report_decision":
+def rubric_items(rubric, *, ordered=False):
+    items = []
+    for row in csv.DictReader(io.StringIO(rubric)):
+        match = re.search(r"\berrotype_\d+\b", row["error type"])
+        if match:
+            items.append((match[0], row["action"].split()[0], row["node"].split()[0], row["phase"].split()[0]))
+    if not items:
+        raise ValueError("量规缺少 errotype 编号")
+    return items if ordered else set(items)
+
+
+def validate_times(data, fields, cutoff):
+    previous = None
+    for key in fields:
+        value = data.get(key)
+        if value is None:
+            continue
+        if type(value) not in (float, int) or not 0 <= value <= cutoff:
+            raise ValueError(f"{key} 必须是已观察到的视频秒数")
+        if previous is not None and value < previous:
+            raise ValueError(f"时间顺序须满足 {' ≤ '.join(fields)}")
+        previous = value
+
+
+def parse_decision(call, errors, cutoff, video_id):
+    if call["name"] != DECISION_TOOL["name"]:
         raise ValueError("未知工具调用")
     data = json.loads(call["arguments"])
-    if not isinstance(data, dict) or data.get("judge_result") not in ("guide", "silent"):
-        raise ValueError("模型未给出有效判断")
-    for key in ("errotype_id", "judge_reason", "node_id", "action_id"):
-        if data.get(key) is not None and not isinstance(data[key], str):
+    if not isinstance(data, dict):
+        raise ValueError("判断必须是一个对象")
+    properties = DECISION_TOOL["parameters"]["properties"]
+    for key in ("judge_result", "feedback_0_1"):
+        if type(data.get(key)) is not int or data[key] not in properties[key]["enum"]:
+            raise ValueError(f"{key} 必须是规定的整数值")
+    identifiers = ("errotype_id", "action_id", "node_id", "phase_id")
+    for key in (*identifiers, "judge_reason", "feedback_content"):
+        if not isinstance(data.get(key), str):
             raise ValueError(f"{key} 应为文本")
-    if not (data.get("judge_reason") or "").strip():
+        data[key] = data[key].strip()
+    if not data["judge_reason"]:
         raise ValueError("模型未给出判断依据")
-    guide = data["judge_result"] == "guide"
-    error = data.get("errotype_id")
-    if guide and error not in errors:
-        raise ValueError("模型请求指导，但未确认量规中的具体 errotype")
-    start, end = data.get("node_start_s"), data.get("node_end_s")
-    span = None
-    if type(start) in (float, int) and 0 <= start <= cutoff:
-        span = (start, end if type(end) in (float, int) and start <= end <= cutoff else None)
-    return {"feedback_0_1": int(guide), "errotype_id": error if error in errors else None,
-            "node_id": data.get("node_id"), "action_id": data.get("action_id"),
-            "judge_reason": data.get("judge_reason"), "node_start_end_time": span}
+    item = tuple(data[key] for key in identifiers)
+    if item not in errors and (any(item) or data["judge_result"] != 2):
+        raise ValueError("错误、操作、节点和阶段编号须对应量规中的同一行")
+    if data["feedback_0_1"] and data["judge_result"] != 1:
+        raise ValueError("实时纠正要求已检出具体错误")
+    if bool(data["feedback_0_1"]) != bool(data["feedback_content"]):
+        raise ValueError("反馈为 1 时须填写建议，为 0 时须留空")
+    validate_times(data, ("node_starttime", "node_endtime"), cutoff)
+    validate_times(data, ("feedback_early", "feedback_evid", "feedback_latest"), cutoff)
+    data["video_id"] = video_id
+    return {key: data.get(key) for key in properties}

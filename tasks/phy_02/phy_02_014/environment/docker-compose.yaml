@@ -1,0 +1,41 @@
+services:
+  main:
+    image: ${MAIN_IMAGE_NAME}
+    build:
+      context: ../../../../runbench
+      dockerfile: harbor_baseline/Dockerfile
+      target: baseline
+    environment:
+      VIDEO_ID: "phy_02_014"
+      EXPERIMENT: "探究电流与电压的关系"
+    depends_on:
+      replay:
+        condition: service_healthy
+    volumes:
+      - type: bind
+        source: ../../../../input/rubrics/physics/phy_02_rubric.csv
+        target: /app/input/rubric.csv
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ../../../../input/input_time/physics/phy_02/phy_02_014.csv
+        target: /app/input/phy_02_014.csv
+        read_only: true
+        bind:
+          create_host_path: false
+  replay:
+    build: ../../../../runbench/harbor_baseline/replay
+    command: ["python", "replay.py", "/source/video.mp4", "--video-id", "phy_02_014", "--max-width", "1280"]
+    volumes:
+      - type: bind
+        source: ../../../../.harbor-data/phy_02/phy_02_014/video.mp4
+        target: /source/video.mp4
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost', 8765), timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 180

@@ -1,0 +1,18 @@
+{
+  "schema_version": 2,
+  "jobs_dir": "runs",
+  "n_samples": 1,
+  "n_concurrent_trials": 1,
+  "retry": {"max_retries": 0},
+  "datasets": [{"path": "tasks/phy_01"}],
+  "agents": [{
+    "import_path": "runbench.harbor_baseline.agent:QwenScheduled",
+    "model_name": "qwen3.8-omni-flash-realtime",
+    "skip_model_parsing": true
+  }],
+  "metrics": [{
+    "type": "uv-script",
+    "kwargs": {"script_path": "runbench/harbor_baseline/metric.py"}
+  }],
+  "environment": {"type": "docker"}
+}

@@ -1,9 +1,0 @@
-services:
-  main:
-    volumes:
-      - type: bind
-        source: ${EBENCH_PHY01_REFERENCE:?Set EBENCH_PHY01_REFERENCE to the private annotated event CSV}
-        target: /reference/events.csv
-        read_only: true
-        bind:
-          create_host_path: false

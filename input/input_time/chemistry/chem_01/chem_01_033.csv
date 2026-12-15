@@ -1,0 +1,10 @@
+﻿round_id,node_id,node_end_time,judge_errotype
+1,N7,133.8,"errotype_35, errotype_36, errotype_37"
+2,N1,139.2,"errotype_1, errotype_2, errotype_3, errotype_4, errotype_5, errotype_6, errotype_7, errotype_8, errotype_9, errotype_10, errotype_11"
+3,N2,180,"errotype_41, errotype_12, errotype_13, errotype_14, errotype_15, errotype_16, errotype_17, errotype_18, errotype_19, errotype_20, errotype_21, errotype_22"
+3,N9,180,"errotype_31, errotype_32"
+4,N3,END,errotype_23
+4,N4,END,errotype_24
+4,N5,END,"errotype_25, errotype_26, errotype_27, errotype_28, errotype_29, errotype_30"
+4,N6,END,"errotype_33, errotype_34"
+4,N8,END,"errotype_38, errotype_39, errotype_40"
